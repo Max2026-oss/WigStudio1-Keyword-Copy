@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wig Studio 1, Collection Content Refresh · Keyword-Infused</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+ --ink:#211a1d;--charcoal:#3a2f34;--slate:#6a5c63;--muted:#9a8d93;
+ --border:#ece3e6;--border-soft:#f4eef0;--bg:#faf6f5;--paper:#fffdfd;
+ --blush:#e9c9cf;--blush-lt:#f6e7ea;--blush-dk:#c98a97;--rose:#b5677a;--rose-dk:#8f4c5e;
+ --sand:#f7f0ee;--gold:#b79268;
+ --good:#5d7d54;--good-bg:#eef3ea;--info:#5a6f8c;--info-bg:#eef1f6;
+ --med:#a5607b;--med-bg:#f8eef2;--fash:#5f6f96;--fash-bg:#eef1f8;--blend:#6f8a6a;--blend-bg:#eef4ec;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;font-size:15px;line-height:1.7;color:var(--charcoal);background:var(--bg);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;background:var(--paper);box-shadow:0 4px 60px rgba(120,70,85,.08)}
+
+.cover{position:relative;padding:64px 76px 52px;background:
+  radial-gradient(1100px 420px at 80% -8%,var(--blush-lt) 0%,rgba(246,231,234,0) 62%),
+  linear-gradient(178deg,#fffdfd 0%,#faf3f2 100%);border-bottom:1px solid var(--border);overflow:hidden}
+.cover::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--blush),var(--rose),var(--gold))}
+.logo{height:76px;width:auto;margin-bottom:36px;display:block}
+.logo-fallback{font-family:'Fraunces',serif;font-size:26px;color:var(--rose-dk);font-weight:600;letter-spacing:.5px;margin-bottom:36px}
+.eyebrow{font-size:11.5px;letter-spacing:3px;text-transform:uppercase;color:var(--rose);font-weight:600;margin-bottom:18px}
+.cover-title{font-family:'Fraunces',serif;font-size:52px;font-weight:500;line-height:1.04;letter-spacing:-.8px;color:var(--ink);margin-bottom:20px;max-width:820px}
+.cover-title em{font-style:italic;color:var(--rose-dk);font-weight:400}
+.cover-desc{font-size:16.5px;line-height:1.68;color:var(--slate);max-width:700px;margin-bottom:40px;font-weight:300}
+.cover-meta{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;padding-top:28px;border-top:1px solid var(--blush);max-width:820px}
+.cover-meta label{display:block;font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:5px}
+.cover-meta span{font-family:'Fraunces',serif;font-size:16px;color:var(--ink);font-weight:500}
+
+.content{padding:56px 76px 70px}
+.howto{padding:28px 32px;margin-bottom:44px;background:var(--blush-lt);border-radius:6px;border-left:3px solid var(--rose)}
+.howto-label{font-size:10.5px;letter-spacing:2.2px;text-transform:uppercase;color:var(--rose-dk);font-weight:700;margin-bottom:11px}
+.howto p{font-size:14.5px;line-height:1.7;color:var(--slate);max-width:900px}
+.howto p+p{margin-top:9px}
+.howto strong{color:var(--ink);font-weight:600}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px}
+.legend span{font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;gap:7px;color:var(--slate)}
+.legend i{width:11px;height:11px;border-radius:3px}
+
+.toc{margin-bottom:52px;padding:26px 30px;background:var(--sand);border-radius:6px;border:1px solid var(--border)}
+.toc-h{font-size:10.5px;letter-spacing:2.2px;text-transform:uppercase;color:var(--rose-dk);font-weight:700;margin-bottom:16px}
+.toc-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px 34px}
+.toc a{display:flex;align-items:baseline;gap:11px;padding:7px 0;border-bottom:1px solid var(--border-soft);text-decoration:none;color:var(--charcoal);font-size:13.5px;font-weight:500}
+.toc a:hover{color:var(--rose-dk)}
+.toc-n{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--blush-dk);font-weight:500}
+.toc-p{margin-left:auto;font-size:9px;letter-spacing:1px;font-weight:700;padding:2px 7px;border-radius:20px}
+.toc-p.p1{background:var(--rose);color:#fff}.toc-p.p2{background:var(--blush);color:var(--rose-dk)}.toc-p.p3{background:var(--border);color:var(--slate)}
+
+.band{margin:0 0 20px;padding-top:8px}
+.band-title{font-family:'Fraunces',serif;font-size:27px;font-weight:500;color:var(--ink);letter-spacing:-.3px;display:flex;align-items:center;gap:14px}
+.band-title .p{font-size:11px;letter-spacing:1.6px;text-transform:uppercase;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--rose),var(--blush-dk));padding:5px 11px;border-radius:20px}
+.band-sub{font-size:13.5px;color:var(--muted);margin:7px 0 26px;font-style:italic}
+
+.col{border:1px solid var(--border);border-radius:8px;margin-bottom:30px;overflow:hidden;background:var(--paper);scroll-margin-top:20px}
+.col-head{padding:22px 28px 18px;background:linear-gradient(180deg,#fff,var(--sand));border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap}
+.col-head-l{flex:1;min-width:260px}
+.col-num{font-family:'Fraunces',serif;font-style:italic;color:var(--blush-dk);font-size:15px;font-weight:500}
+.col-name{font-family:'Fraunces',serif;font-size:23px;font-weight:500;color:var(--ink);line-height:1.18;letter-spacing:-.3px;margin-top:1px}
+.col-url{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--muted);margin-top:6px;word-break:break-all}
+.tag{font-size:9.5px;letter-spacing:1.4px;text-transform:uppercase;font-weight:700;padding:5px 10px;border-radius:20px;white-space:nowrap}
+.tag.med{color:var(--med);background:var(--med-bg)}.tag.fash{color:var(--fash);background:var(--fash-bg)}.tag.blend{color:var(--blend);background:var(--blend-bg)}
+.col-metrics{display:flex;gap:26px;flex-wrap:wrap;padding:14px 28px;background:var(--sand);border-bottom:1px solid var(--border)}
+.metric b{display:block;font-family:'Fraunces',serif;font-size:19px;color:var(--ink);font-weight:600;line-height:1}
+.metric span{font-size:9px;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted);font-weight:700}
+.metric b.up{color:var(--good)}.metric b.dn{color:var(--rose)}
+.signal{padding:14px 28px;background:var(--info-bg);border-bottom:1px solid var(--border);font-size:13px;color:var(--info);line-height:1.55}
+.signal b{color:var(--ink);font-weight:600}
+
+.col-body{padding:24px 28px 28px}
+.kwstrip{background:linear-gradient(180deg,var(--blush-lt),#fff);border:1px solid var(--blush);border-radius:6px;padding:15px 17px;margin-bottom:24px}
+.kwstrip-label{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:var(--rose-dk);font-weight:700;margin-bottom:11px}
+.kwstrip-label span{color:var(--muted);font-weight:500;letter-spacing:.3px;text-transform:none}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{display:inline-flex;flex-direction:column;background:#fff;border:1px solid var(--blush);border-radius:5px;padding:5px 10px;line-height:1.25}
+.chip b{font-size:12.5px;color:var(--ink);font-weight:600}
+.chip i{font-family:'JetBrains Mono',monospace;font-style:normal;font-size:9.5px;color:var(--blush-dk)}
+
+.block{margin-bottom:22px}.block:last-child{margin-bottom:0}
+.blabel{font-size:10px;letter-spacing:1.8px;text-transform:uppercase;color:var(--rose-dk);font-weight:700;margin-bottom:9px;display:flex;align-items:center;gap:10px}
+.blabel .ct{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:0;text-transform:none;font-weight:400}
+.copy{background:var(--sand);border:1px solid var(--border);border-radius:5px;padding:15px 18px;font-size:14px;line-height:1.55;color:var(--ink)}
+.copy.meta{font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.5}
+.copy.prose{line-height:1.72;background:var(--paper);border:1px solid var(--border-soft)}
+.copy.prose p+p{margin-top:12px}
+.copy.prose strong{color:var(--ink);font-weight:600}
+.h1line{font-family:'Fraunces',serif;font-size:20px;color:var(--ink);font-weight:500;padding:3px 0}
+
+.links{display:flex;flex-direction:column;gap:0}
+.linkrow{display:flex;align-items:baseline;gap:12px;font-size:13.5px;padding:8px 0;border-bottom:1px solid var(--border-soft)}
+.linkrow:last-child{border-bottom:none}
+.linkrow .anchor{font-weight:600;color:var(--rose-dk)}
+.linkrow .arrow{color:var(--muted)}
+.linkrow .target{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--slate)}
+.linkrow .node{font-size:9.5px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:700;margin-left:auto;white-space:nowrap}
+
+.faq{border-left:2px solid var(--blush);padding-left:16px}
+.faq-q{font-weight:600;color:var(--ink);font-size:14px;margin-bottom:4px}
+.faq-a{font-size:13.5px;color:var(--slate);line-height:1.6;margin-bottom:14px}
+.faq-a:last-child{margin-bottom:0}
+.note{font-size:12.5px;color:var(--med);background:var(--med-bg);padding:11px 15px;border-radius:5px;line-height:1.55;margin-bottom:22px}
+
+.report-footer{background:linear-gradient(135deg,#2c2226,#41333a);padding:34px 76px;color:rgba(255,255,255,.62);font-size:12px}
+.footer-row{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.footer-brand{font-family:'Fraunces',serif;font-size:15px;color:#fff;font-weight:500}
+
+@media(max-width:840px){
+ .cover{padding:44px 24px}.cover-title{font-size:34px}.cover-meta{grid-template-columns:1fr 1fr;gap:16px}
+ .content{padding:36px 22px}.col-head,.col-body,.signal,.col-metrics{padding-left:18px;padding-right:18px}
+ .toc-grid{grid-template-columns:1fr}.report-footer{padding:26px 22px}.col-metrics{gap:18px}
+}
+@media print{body{background:#fff}.wrap{box-shadow:none;max-width:none}.col{page-break-inside:avoid}.toc{page-break-after:always}}
+</style></head><body>
+<div class="wrap">
+  <div class="cover">
+    <img class="logo" src="https://www.wigstudio1.com/cdn/shop/files/Wig_Studio_1_blush_22e3cdfd-6445-4c59-8ff9-6690c85f4283.webp?v=1769474687&width=580" alt="Wig Studio 1" onerror="this.style.display='none';document.getElementById('lf').style.display='block'">
+    <div id="lf" class="logo-fallback" style="display:none">Wig Studio 1</div>
+    <p class="eyebrow">Collection Content Refresh · Keyword-Infused · 27 URLs · Low / Declining</p>
+    <h1 class="cover-title">Ranking-Keyword Copy<br><em>for the Low &amp; Declining Set</em></h1>
+    <p class="cover-desc">Ready-to-paste content for the twenty-seven collection pages flagged as low-ranking or declining, now built around the exact keywords each URL already ranks for in Semrush. Every page includes a target-keyword strip, meta title, description, H1, above- and below-grid copy, taxonomy-mapped internal links, and five FAQs for schema.</p>
+    <div class="cover-meta">
+      <div><label>Collections</label><span>27 URLs</span></div>
+      <div><label>Keyword Source</label><span>Semrush · US</span></div>
+      <div><label>FAQs</label><span>5 per page · 135 total</span></div>
+      <div><label>Priority</label><span>P1 · P2 · P3</span></div>
+    </div>
+  </div>
+  <div class="content">
+    <div class="howto">
+      <div class="howto-label">How this is built</div>
+      <p>Each page opens with a <strong>target ranking-keyword strip</strong> pulled from your Semrush organic-positions export (keyword · search volume · current position), so you can see exactly which terms the copy is written to reinforce. Exact-match head terms sit in the <strong>meta title, H1, and FAQ questions</strong>; natural modifiers (pre-styled, capless, clip-in, heat-resistant, for women, on sale, realistic) are woven through the <strong>prose</strong>, never stuffed.</p>
+      <p>The <strong>above-grid</strong> copy goes before the product grid; the <strong>below-grid</strong> guide goes beneath it. Combined, each page runs 200 to 300 words. Paste the <strong>5 FAQs</strong> into your collection-FAQ module and mark up with FAQPage schema, the questions deliberately mirror real long-tail queries (e.g. "Is a capless wig the same as a wefted wig?").</p>
+      <div class="legend">
+        <span><i style="background:var(--med)"></i>Medical / hair-loss</span>
+        <span><i style="background:var(--fash)"></i>Fashion / style</span>
+        <span><i style="background:var(--blend)"></i>Blended, inclusive intro</span>
+      </div>
+      <p style="margin-top:14px;font-size:13px"><b style="color:var(--med)">YMYL:</b> thinning-hair &amp; topper pages use compliant language ("designed for sensitive scalps," "suitable for hair loss"), never treat/cure/prevent. Pages marked with a rose note need a licensed-stylist / oncology-aware byline before publishing.</p>
+    </div>
+    <div class="toc">
+      <div class="toc-h">The 27 Collections</div>
+      <div class="toc-grid"><a href="#c1"><span class="toc-n">01</span>Lace Front Wigs<span class="toc-p p1">P1</span></a><a href="#c2"><span class="toc-n">02</span>Belle Tress Wigs & Toppers<span class="toc-p p1">P1</span></a><a href="#c3"><span class="toc-n">03</span>Curly Wigs<span class="toc-p p1">P1</span></a><a href="#c4"><span class="toc-n">04</span>Human Hair Wigs<span class="toc-p p1">P1</span></a><a href="#c5"><span class="toc-n">05</span>Pixie Cut Wigs<span class="toc-p p1">P1</span></a><a href="#c6"><span class="toc-n">06</span>Short-Length Hair Toppers<span class="toc-p p1">P1</span></a><a href="#c7"><span class="toc-n">07</span>WigPro Collection<span class="toc-p p1">P1</span></a><a href="#c8"><span class="toc-n">08</span>Men's Wigs<span class="toc-p p1">P1</span></a><a href="#c9"><span class="toc-n">09</span>Wigs for Black Women<span class="toc-p p1">P1</span></a><a href="#c10"><span class="toc-n">10</span>Best Wigs for Thinning Hair<span class="toc-p p2">P2</span></a><a href="#c11"><span class="toc-n">11</span>Wigs With Bangs<span class="toc-p p2">P2</span></a><a href="#c12"><span class="toc-n">12</span>Bob Wigs<span class="toc-p p2">P2</span></a><a href="#c13"><span class="toc-n">13</span>Average to Large Cap Wigs<span class="toc-p p2">P2</span></a><a href="#c14"><span class="toc-n">14</span>Petite Wigs<span class="toc-p p2">P2</span></a><a href="#c15"><span class="toc-n">15</span>Human Hair Toppers<span class="toc-p p2">P2</span></a><a href="#c16"><span class="toc-n">16</span>Heat Defiant Wigs<span class="toc-p p2">P2</span></a><a href="#c17"><span class="toc-n">17</span>Raquel Welch Wigs & Toppers<span class="toc-p p2">P2</span></a><a href="#c18"><span class="toc-n">18</span>Synthetic Wigs<span class="toc-p p2">P2</span></a><a href="#c19"><span class="toc-n">19</span>Capless / Wefted Wigs<span class="toc-p p2">P2</span></a><a href="#c20"><span class="toc-n">20</span>Lace Front Monofilament Part Wigs<span class="toc-p p2">P2</span></a><a href="#c21"><span class="toc-n">21</span>Henry Margu Wigs & Toppers<span class="toc-p p2">P2</span></a><a href="#c22"><span class="toc-n">22</span>Large Cap Wigs<span class="toc-p p3">P3</span></a><a href="#c23"><span class="toc-n">23</span>PUSH Heat-Friendly Wigs & Toppers<span class="toc-p p3">P3</span></a><a href="#c24"><span class="toc-n">24</span>Rene of Paris Wigs<span class="toc-p p3">P3</span></a><a href="#c25"><span class="toc-n">25</span>Tony of Beverly Wigs<span class="toc-p p3">P3</span></a><a href="#c26"><span class="toc-n">26</span>PUSH Wigs<span class="toc-p p3">P3</span></a><a href="#c27"><span class="toc-n">27</span>Human Hair Blend Wigs<span class="toc-p p3">P3</span></a></div>
+    </div>
+    <div class="band"><div class="band-title"><span class="p">P1</span>Highest Impact</div><div class="band-sub">High-demand pages stuck low in rank, or flagship pages losing traffic</div></div>
+    <div class="col" id="c1">
+      <div class="col-head">
+        <div class="col-head-l">
+          <div class="col-num">01</div>
+          <div class="col-name">Lace Front Wigs</div>
+          <div class="col-url">/collections/lace-front-wigs</div>
+        </div>
+        <span class="tag blend">Blended, inclusive</span>
+      </div>
+      <div class="col-metrics">
+      <div class="metric"><b>11,774</b><span>Impr 28d</span></div>
+      <div class="metric"><b>11.0</b><span>Position</span></div>
+      <div class="metric"><b>0.25%</b><span>CTR</span></div>
+      <div class="metric"><b class="up">+8</b><span>Δ Clicks</span></div></div>
+      <div class="signal"><b>GSC / Semrush signal:</b> Low. Low ranking: stuck at pos 11, weak CTR. Top ranking term: "lace front" (SV 6,600).</div>
+      <div class="col-body">
+        <div class="kwstrip">
+          <div class="kwstrip-label">Target ranking keywords infused <span>(Semrush · US)</span></div>
+          <div class="chips"><span class="chip"><b>lace front</b><i>SV 6600 · p17</i></span><span class="chip"><b>lace front wig</b><i>SV 5400 · p19</i></span><span class="chip"><b>lace wig</b><i>SV 2900 · p30</i></span><span class="chip"><b>lacefront</b><i>SV 1600 · p16</i></span><span class="chip"><b>lace fronts</b><i>SV 1600 · p26</i></span><span class="chip"><b>lace front frontal</b><i>SV 1600 · p34</i></span><span class="chip"><b>pre-styled lace front wigs</b><i>SV 1000 · p25</i></span><span class="chip"><b>frontal wigs</b><i>SV 880 · p40</i></span></div>
+        </div>
+        <div class="block"><div class="blabel">Above the Grid</div><div class="copy prose"><p>A lace front wig gives you the one thing everyone notices first: a hairline that looks like it grows from your own scalp. A sheer lace panel across the front lets the hair part naturally and sweep off the face, so whether you're covering hair loss or reinventing your look, the transition from skin to hair stays invisible.</p><p>Our lace fronts span 20+ trusted brands in synthetic and human hair, and most arrive pre-styled and ready to wear straight from the box. New to lace fronts, or matching a color to your own? Our team offers free consultations, and every order is backed by our 45-day return promise.</p></div></div>
+        <div class="block"><div class="blabel">Below the Grid, Buyer's Guide</div><div class="copy prose"><p><strong>What "lace front" means.</strong> Only the front hairline is hand-tied onto sheer lace; the rest of the cap is wefted or monofilament. That's what makes a lace front wig look realistic while keeping it durable and affordable, and it's why a good lace frontal reads as a real hairline even up close.</p><p><strong>How to choose yours.</strong> For the most natural part <em>and</em> hairline, pair a lace front with a monofilament top. If scalp comfort matters most, prioritize hand-tied caps. Want to curl or straighten? Choose a heat-friendly or human hair lace front.</p><p><strong>Caring for the lace.</strong> Trim the excess lace gently, skip harsh adhesives on sensitive skin, and wash with wig-safe products to keep the knots discreet. Not sure which construction fits your day-to-day? Book a free consultation and we'll match you.</p></div></div>
+        
+        <div class="block"><div class="blabel">Internal Links</div><div class="links"><div class="linkrow"><span class="anchor">monofilament wigs</span><span class="arrow">→</span><span class="target">/collections/monofilament-wigs</span><span class="node">Cap construction</span></div><div class="linkrow"><span class="anchor">human hair lace fronts</span><span class="arrow">→</span><span class="target">/collections/human-hair-wigs</span><span class="node">Fiber</span></div><div class="linkrow"><span class="anchor">heat-friendly styles</span><span class="arrow">→</span><span class="target">/collections/heat-defiant-wigs</span><span class="node">Fiber (HF)</span></div><div class="linkrow"><span class="anchor">lace front wigs with bangs</span><span class="arrow">→</span><span class="target">/collections/wigs-with-bangs</span><span class="node">Style</span></div></div></div>
+        <div class="block"><div class="blabel">FAQ, 5 Q&amp;As · add FAQPage schema</div><div class="faq"><div class="faq-q">Are your lace front wigs pre-styled and ready to wear?</div><div class="faq-a">Yes, most of our lace front wigs arrive pre-styled straight from the box. A quick trim of the excess lace is the only prep needed, and no glue is required for everyday wear.</div><div class="faq-q">What is the difference between a lace front and a full lace wig?</div><div class="faq-a">A lace front has sheer lace only across the front hairline, with a wefted or mono cap behind it. A full lace wig has lace throughout for all-over parting, at a higher price. For most wearers, a lace front gives a natural hairline at better value.</div><div class="faq-q">Do lace front wigs look natural?</div><div class="faq-a">The front hairline is the most realistic feature of any wig. For a natural-looking part on top as well, choose a lace front paired with a monofilament top.</div><div class="faq-q">Can I get a lace front wig in human hair?</div><div class="faq-a">Yes, we carry lace fronts in both synthetic and human hair. Human hair lace fronts can be heat-styled and, with a stylist, colored; synthetic lace fronts hold their pre-set style with almost no upkeep.</div><div class="faq-q">Are lace front wigs good for beginners?</div><div class="faq-a">Very. They're pre-cut and ready to wear, the front lace does the work of a natural hairline, and our team can walk you through trimming and fitting on a free consultation.</div></div></div>
+      </div>
+    </div>
+    <div class="col" id="c2">
+      <div class="col-head">
+        <div class="col-head-l">
+          <div class="col-num">02</div>
+          <div class="col-name">Belle Tress Wigs & Toppers</div>
+          <div class="col-url">/collections/belle-tress-wigs-and-toppers</div>
+        </div>
+        <span class="tag fash">Fashion / style</span>
+      </div>
+      <div class="col-metrics">
+      <div class="metric"><b>10,028</b><span>Impr 28d</span></div>
+      <div class="metric"><b>4.2</b><span>Position</span></div>
+      <div class="metric"><b>0.61%</b><span>CTR</span></div>
+      <div class="metric"><b class="dn">-26</b><span>Δ Clicks</span></div></div>
+      <div class="signal"><b>GSC / Semrush signal:</b> Declining. Declining: clicks -26, impressions -1469 (pos 4). Top ranking term: "belle tress wigs" (SV 8,100).</div>
+      <div class="col-body">
+        <div class="kwstrip">
+          <div class="kwstrip-label">Target ranking keywords infused <span>(Semrush · US)</span></div>
+          <div class="chips"><span class="chip"><b>belle tress wigs</b><i>SV 8100 · p1</i></span><span class="chip"><b>belletress wigs</b><i>SV 1600 · p9</i></span><span class="chip"><b>belle tress</b><i>SV 1300 · p11</i></span><span class="chip"><b>belle tress wig</b><i>SV 880 · p15</i></span><span class="chip"><b>belle tress toppers</b><i>SV 210 · p10</i></span></div>
+        </div>
+        <div class="block"><div class="blabel">Above the Grid</div><div class="copy prose"><p>Belle Tress has built a devoted following for one reason: Belle Tress wigs feel modern, move like real hair, and come in colors you actually want to wear. Founded by a hairstylist, the brand is known for lightweight caps, dimensional rooted shades, and on-trend cuts that photograph beautifully.</p><p>Here you'll find the full Belle Tress line at Wig Studio 1, signature styles, versatile everyday cuts, and coordinating Belle Tress toppers for lighter coverage. Whether you're returning for a favorite shade or discovering the brand for the first time, our team can match your color and cap, and every order ships with our 45-day return promise.</p></div></div>
+        <div class="block"><div class="blabel">Below the Grid, Buyer's Guide</div><div class="copy prose"><p><strong>What sets Belle Tress apart.</strong> Signature cap constructions balance a natural look with real comfort, and the brand's color work, richly rooted, sun-kissed, dimensional, is what wearers come back for. Many styles use heat-friendly fiber, so you can adjust the wave or straighten to taste.</p><p><strong>Finding your style.</strong> Love length and movement? Explore the long layered and wavy cuts. Want low-maintenance polish? The shorter bobs and lobs hold shape beautifully. Experiencing thinning at the crown rather than all-over loss? A Belle Tress topper blends with your own hair for seamless added volume.</p><p><strong>Color with confidence.</strong> Belle Tress shade names can be playful, if you're between two, send us a photo in natural light and we'll recommend the closest match before you buy.</p></div></div>
+        
+        <div class="block"><div class="blabel">Internal Links</div><div class="links"><div class="linkrow"><span class="anchor">Belle Tress toppers</span><span class="arrow">→</span><span class="target">/collections/toppers-short-length</span><span class="node">Topper stage</span></div><div class="linkrow"><span class="anchor">long layered & wavy styles</span><span class="arrow">→</span><span class="target">/collections/wigs-curly</span><span class="node">Style</span></div><div class="linkrow"><span class="anchor">heat-friendly wigs</span><span class="arrow">→</span><span class="target">/collections/heat-defiant-wigs</span><span class="node">Fiber (HF)</span></div><div class="linkrow"><span class="anchor">wig care & styling tips</span><span class="arrow">→</span><span class="target">/blogs/wig-care-and-styling/expanding-the-life-of-your-wigs</span><span class="node">Blog · care</span></div></div></div>
+        <div class="block"><div class="blabel">FAQ, 5 Q&amp;As · add FAQPage schema</div><div class="faq"><div class="faq-q">Are Belle Tress wigs heat-friendly?</div><div class="faq-a">Many Belle Tress styles use heat-defiant fiber that can be curled or straightened on low heat. Check the individual product page for each style's fiber type before applying heat.</div><div class="faq-q">What is the difference between a Belle Tress wig and a Belle Tress topper?</div><div class="faq-a">A wig covers the full head; a topper clips onto your existing hair to add volume where you need it, ideal for thinning at the part or crown rather than all-over loss.</div><div class="faq-q">How do I match a Belle Tress color?</div><div class="faq-a">Their rooted shades read differently in person than on screen. Send our team a photo of your hair in natural light and we'll suggest the closest match on a free consultation.</div><div class="faq-q">Which Belle Tress wigs are best for fine or thinning hair?</div><div class="faq-a">Styles with a monofilament top and lace front sit lightly and look most natural on a fine or thinning head of hair. A Belle Tress topper is also a great option if your own hair is thinning only at the part or crown.</div><div class="faq-q">Does Wig Studio 1 carry the full Belle Tress collection?</div><div class="faq-a">Yes, we stock the full Belle Tress line of wigs and toppers, including current-season releases, with free consultations to help you choose and 45-day returns.</div></div></div>
+      </div>
+    </div>
+    <div class="col" id="c3">
+      <div class="col-head">
+        <div class="col-head-l">
+          <div class="col-num">03</div>
+          <div class="col-name">Curly Wigs</div>
+          <div class="col-url">/collections/wigs-curly</div>
+        </div>
+        <span class="tag fash">Fashion / style</span>
+      </div>
+      <div class="col-metrics">
+      <div class="metric"><b>7,860</b><span>Impr 28d</span></div>
+      <div class="metric"><b>12.3</b><span>Position</span></div>
+      <div class="metric"><b>0.33%</b><span>CTR</span></div>
+      <div class="metric"><b class="up">+3</b><span>Δ Clicks</span></div></div>
+      <div class="signal"><b>GSC / Semrush signal:</b> Low. Low ranking: stuck at pos 12, weak CTR. Top ranking term: "curly wigs" (SV 3,600).</div>
+      <div class="col-body">
+        <div class="kwstrip">
+          <div class="kwstrip-label">Target ranking keywords infused <span>(Semrush · US)</span></div>
+          <div class="chips"><span class="chip"><b>curly wigs</b><i>SV 3600 · p4</i></span><span class="chip"><b>curly hair wig</b><i>SV 1900 · p6</i></span><span class="chip"><b>curly human hair wigs</b><i>SV 1300 · p10</i></span><span class="chip"><b>human hair wigs women</b><i>SV 1000 · p39</i></span><span class="chip"><b>curly hair wigs</b><i>SV 880 · p17</i></span><span class="chip"><b>curly human hair wig</b><i>SV 720 · p14</i></span></div>
+        </div>
+        <div class="block"><div class="blabel">Above the Grid</div><div class="copy prose"><p>Curls bring instant volume, softness, and personality, and a curly wig lets you wear them without the daily styling. From loose, romantic waves to springy defined coils, our curly wigs span every texture and length so you can find a look that feels effortlessly you.</p><p>Choose from 20+ brands in synthetic, heat-friendly, and curly human hair wigs, in caps from ready-to-wear basic to hand-tied comfort. Synthetic curls hold their pattern through humidity with almost no effort; curly human hair wigs give you the freedom to restyle. Not sure which texture suits your face shape? Our stylists are a free consultation away.</p></div></div>
+        <div class="block"><div class="blabel">Below the Grid, Buyer's Guide</div><div class="copy prose"><p><strong>Synthetic vs. human hair curls.</strong> Pre-set synthetic curly wigs are the easiest to live with, the pattern springs back after washing with zero styling. Curly human hair wigs give you full control to straighten, loosen, or redefine, but ask for more upkeep.</p><p><strong>Choosing your curl pattern.</strong> Soft waves flatter almost everyone and read as understated and elegant. Tighter coils make a bolder, high-volume statement that's especially flattering with shorter cuts. Longer curly styles carry drama; chin-length curls keep things light and modern.</p><p><strong>Keeping curls defined.</strong> Detangle with your fingers or a wide-tooth pick, never a brush, and refresh with a wig-safe curl spray. Store on a stand to protect the pattern. Want a texture that survives humidity? Prioritize pre-set synthetic curls.</p></div></div>
+        
+        <div class="block"><div class="blabel">Internal Links</div><div class="links"><div class="linkrow"><span class="anchor">wavy toppers</span><span class="arrow">→</span><span class="target">/collections/toppers-wavy</span><span class="node">Style</span></div><div class="linkrow"><span class="anchor">human hair wigs</span><span class="arrow">→</span><span class="target">/collections/human-hair-wigs</span><span class="node">Fiber</span></div><div class="linkrow"><span class="anchor">heat-defiant curly styles</span><span class="arrow">→</span><span class="target">/collections/heat-defiant-wigs</span><span class="node">Fiber (HF)</span></div><div class="linkrow"><span class="anchor">wigs for Black women</span><span class="arrow">→</span><span class="target">/collections/wigs-for-black-women</span><span class="node">Department</span></div></div></div>
+        <div class="block"><div class="blabel">FAQ, 5 Q&amp;As · add FAQPage schema</div><div class="faq"><div class="faq-q">Do you carry curly human hair wigs?</div><div class="faq-a">Yes, we stock curly wigs in both synthetic and human hair. Curly human hair wigs can be heat-styled and loosened or tightened, while synthetic curls hold their pre-set pattern with no styling.</div><div class="faq-q">Do synthetic curly wigs hold their shape?</div><div class="faq-a">Yes, pre-set synthetic curls are permanently styled into the fiber and bounce back to their pattern after washing, no styling needed, even in humidity.</div><div class="faq-q">Can I brush a curly wig?</div><div class="faq-a">Avoid brushing, which breaks up the pattern and causes frizz. Detangle gently with your fingers or a wide-tooth comb instead.</div><div class="faq-q">How do I curl a synthetic wig?</div><div class="faq-a">Only heat-friendly (heat-defiant) synthetic can be curled, using low heat around 250 to 280°F and a test section first. Standard synthetic curls are pre-set and shouldn't be heat-styled, they return to their pattern on their own after washing.</div><div class="faq-q">Which curly wig is easiest to maintain?</div><div class="faq-a">A pre-set synthetic curl in a shorter length is the lowest-maintenance option, it holds through humidity and needs almost no daily styling.</div></div></div>
+      </div>
+    </div>
+    <div class="col" id="c4">
+      <div class="col-head">
+        <div class="col-head-l">
+          <div class="col-num">04</div>
+          <div class="col-name">Human Hair Wigs</div>
+          <div class="col-url">/collections/human-hair-wigs</div>
+        </div>
+        <span class="tag blend">Blended, inclusive</span>
+      </div>
+      <div class="col-metrics">
+      <div class="metric"><b>5,273</b><span>Impr 28d</span></div>
+      <div class="metric"><b>11.0</b><span>Position</span></div>
+      <div class="metric"><b>0.74%</b><span>CTR</span></div>
+      <div class="metric"><b class="">0</b><span>Δ Clicks</span></div></div>
+      <div class="signal"><b>GSC / Semrush signal:</b> Declining. Declining: impressions -503 (pos 11). Top ranking term: "human hair wig" (SV 8,100).</div>
+      <div class="col-body">
+        <div class="kwstrip">
+          <div class="kwstrip-label">Target ranking keywords infused <span>(Semrush · US)</span></div>
+          <div class="chips"><span class="chip"><b>human hair wig</b><i>SV 8100 · p5</i></span><span class="chip"><b>hair wig</b><i>SV 3600 · p1</i></span><span class="chip"><b>high quality human hair wigs</b><i>SV 2400 · p18</i></span><span class="chip"><b>wigs for women human hair</b><i>SV 1300 · p22</i></span><span class="chip"><b>human hair realistic wigs</b><i>SV 590 · p18</i></span><span class="chip"><b>real wigs human hair</b><i>SV 590 · p17</i></span></div>
+        </div>
+        <div class="block"><div class="blabel">Above the Grid</div><div class="copy prose"><p>Human hair wigs offer the most natural movement, shine, and styling freedom you can get, because it's real hair. You can heat-style, restyle, and (with a stylist) even color them, just like the hair growing from your own scalp. For anyone who wants realistic human hair wigs that look real from every angle, this is the category.</p><p>Our collection spans high quality human hair wigs in lace front, monofilament, and hand-tied caps across trusted premium brands, including cuts and lengths popular in wigs for women who want the finest option available. Whether you're navigating hair loss and want maximum comfort, or simply want the best, free consultations and 45-day returns take the risk out of the decision.</p></div></div>
+        <div class="block"><div class="blabel">Below the Grid, Buyer's Guide</div><div class="copy prose"><p><strong>Why choose human hair.</strong> It moves, catches light, and styles exactly like your own hair, and with proper care, a quality human hair wig lasts far longer than synthetic. For sensitive scalps, hand-tied human hair caps are exceptionally soft against the skin.</p><p><strong>What to weigh.</strong> Human hair asks more of you: washing, conditioning, and re-styling after each wash, much like natural hair, at a higher upfront cost. If you want wash-and-wear simplicity, a heat-friendly synthetic may suit you better.</p><p><strong>Caring for the investment.</strong> Use sulfate-free, wig-safe products, air-dry when possible, and store on a stand away from heat. For color changes, always see a stylist experienced with wigs. Unsure if human hair fits your routine? Ask us on a free consultation.</p></div></div>
+        
+        <div class="block"><div class="blabel">Internal Links</div><div class="links"><div class="linkrow"><span class="anchor">synthetic wigs compared</span><span class="arrow">→</span><span class="target">/collections/synthetic-wigs</span><span class="node">Fiber</span></div><div class="linkrow"><span class="anchor">human hair toppers</span><span class="arrow">→</span><span class="target">/collections/human-hair-toppers</span><span class="node">Topper · fiber</span></div><div class="linkrow"><span class="anchor">lace front constructions</span><span class="arrow">→</span><span class="target">/collections/lace-front-wigs</span><span class="node">Cap construction</span></div><div class="linkrow"><span class="anchor">wigs for thinning hair</span><span class="arrow">→</span><span class="target">/collections/best-wigs-for-thinning-hair</span><span class="node">Medical</span></div></div></div>
+        <div class="block"><div class="blabel">FAQ, 5 Q&amp;As · add FAQPage schema</div><div class="faq"><div class="faq-q">Do human hair wigs look real?</div><div class="faq-a">Yes, human hair wigs are the most realistic option because they're real hair, moving and catching light exactly like your own. Styles with a lace front and monofilament top look natural even up close.</div><div class="faq-q">What are the best high quality human hair wigs?</div><div class="faq-a">The best human hair wigs pair premium, ethically sourced hair with a comfortable cap, hand-tied or monofilament for softness, lace front for a realistic hairline. Our team can point you to the top options for your budget and lifestyle.</div><div class="faq-q">Can I color a human hair wig?</div><div class="faq-a">Yes, but only with a stylist experienced in coloring wigs. The hair is already processed, so over-processing can't be reversed, always go darker, never attempt a big lift at home.</div><div class="faq-q">How long do human hair wigs last?</div><div class="faq-a">With proper care, a quality human hair wig can last a year or more of regular wear, far longer than synthetic, which makes the higher upfront cost worthwhile for many wearers.</div><div class="faq-q">Are human hair wigs better than synthetic for hair loss?</div><div class="faq-a">Both work well. Human hair offers unmatched realism and softness for sensitive scalps; heat-friendly synthetic is lower-maintenance and more affordable. It comes down to your routine and budget.</div></div></div>
+      </div>
+    </div>
+    <div class="col" id="c5">
+      <div class="col-head">
+        <div class="col-head-l">
+          <div class="col-num">05</div>
+          <div class="col-name">Pixie Cut Wigs</div>
+          <div class="col-url">/collections/pixie-cut-wigs</div>
+        </div>
+        <span class="tag fash">Fashion / style</span>
+      </div>
+      <div class="col-metrics">
+      <div class="metric"><b>4,370</b><span>Impr 28d</span></div>
+      <div class="metric"><b>14.1</b><span>Position</span></div>
+      <div class="metric"><b>0.53%</b><span>CTR</span></div>
+      <div class="metric"><b class="up">+6</b><span>Δ Clicks</span></div></div>
+      <div class="signal"><b>GSC / Semrush signal:</b> Low. Low ranking: stuck at pos 14, weak CTR. Top ranking term: "pixie cut wigs" (SV 1,600).</div>
+      <div class="col-body">
+        <div class="kwstrip">
+          <div class="kwstrip-label">Target ranking keywords infused <span>(Semrush · US)</span></div>
+          <div class="chips"><span class="chip"><b>pixie cut wigs</b><i>SV 1600 · p28</i></span><span class="chip"><b>human hair pixie wigs</b><i>SV 1300 · p7</i></span><span class="chip"><b>pixie cut wig human hair</b><i>SV 1000 · p32</i></span><span class="chip"><b>short pixie wigs</b><i>SV 720 · p15</i></span><span class="chip"><b>pixie cuts wigs</b><i>SV 590 · p11</i></span><span class="chip"><b>pixie cut wigs human hair</b><i>SV 590 · p16</i></span></div>
+        </div>
+        <div class="block"><div class="blabel">Above the Grid</div><div class="copy prose"><p>The pixie is the ultimate confidence cut, chic, modern, and impossibly easy to wear. Pixie cut wigs give you that crop-of-the-moment look with none of the commitment: no growing it out, no daily styling, just pop it on and go. It's flattering, feather-light, and cool in every sense.</p><p>Our collection spans soft and textured cuts, from short pixie wigs to human hair pixie wigs you can personalize, across 20+ brands in synthetic and human hair. Short styles are also among the most comfortable and breathable to wear, making them a favorite for first-time wearers. Not sure a pixie suits your face? Ask our stylists on a free consultation.</p></div></div>
+        <div class="block"><div class="blabel">Below the Grid, Buyer's Guide</div><div class="copy prose"><p><strong>Why a pixie wig is so easy.</strong> Less hair means less upkeep. Synthetic pixie cut wigs hold their shape straight from the box and spring back after washing, while human hair pixie wigs give you room to add texture and personalize the cut.</p><p><strong>Flattering by face shape.</strong> A soft, wispy pixie adds height for rounder faces; a sleeker, tapered crop suits longer and heart-shaped faces. Side-swept bangs soften strong features, and because the style sits close, it feels secure and lightweight all day.</p><p><strong>Styling and comfort.</strong> A little wax or pomade on human hair lets you spike or smooth; synthetic pixies need almost nothing. The low weight and open construction of short caps make pixies one of the coolest, comfiest styles to wear year-round.</p></div></div>
+        
+        <div class="block"><div class="blabel">Internal Links</div><div class="links"><div class="linkrow"><span class="anchor">bob wigs</span><span class="arrow">→</span><span class="target">/collections/bob-wigs</span><span class="node">Style</span></div><div class="linkrow"><span class="anchor">shag styles</span><span class="arrow">→</span><span class="target">/collections/shag-wigs</span><span class="node">Style</span></div><div class="linkrow"><span class="anchor">wigs with bangs</span><span class="arrow">→</span><span class="target">/collections/wigs-with-bangs</span><span class="node">Style</span></div><div class="linkrow"><span class="anchor">wig wearing for beginners</span><span class="arrow">→</span><span class="target">/blogs/wig-and-hair-topper-education/envy-wig-wearing-for-beginners-where-to-start-with-4-simple-steps</span><span class="node">Blog · education</span></div></div></div>
+        <div class="block"><div class="blabel">FAQ, 5 Q&amp;As · add FAQPage schema</div><div class="faq"><div class="faq-q">Do you carry human hair pixie wigs?</div><div class="faq-a">Yes, we stock pixie cut wigs in both synthetic and human hair. Human hair pixie wigs can be textured and personalized by a stylist; synthetic pixies are ready to wear with no styling.</div><div class="faq-q">Are pixie wigs good for first-time wearers?</div><div class="faq-a">Very. Short styles are lightweight, breathable, and need almost no styling, a synthetic pixie is ready to wear out of the box, making it one of the easiest wigs to start with.</div><div class="faq-q">Do short pixie wigs suit every face shape?</div><div class="faq-a">Most, with the right variation, a wispy pixie adds height for rounder faces, while a tapered crop flatters longer and heart-shaped faces. Side bangs soften stronger features.</div><div class="faq-q">How do I style a pixie cut wig?</div><div class="faq-a">Synthetic pixies hold their shape with no effort. On human hair pixie wigs, a touch of wax or pomade lets you add texture, spike, or smooth the cut to taste.</div><div class="faq-q">Are pixie wigs cooler to wear than longer styles?</div><div class="faq-a">Yes, short caps use less hair and more open construction, so pixie wigs are among the lightest and most breathable styles, which many wearers prefer in warm weather.</div></div></div>
+      </div>
+    </div>
+    <div class="col" id="c6">
+      <div class="col-head">
+        <div class="col-head-l">
+          <div class="col-num">06</div>
+          <div class="col-name">Short-Length Hair Toppers</div>
+          <div class="col-url">/collections/toppers-short-length</div>
+        </div>
+        <span class="tag med">Medical / hair-loss</span>
+      </div>
+      <div class="col-metrics">
+      <div class="metric"><b>4,327</b><span>Impr 28d</span></div>
+      <div class="metric"><b>11.5</b><span>Position</span></div>
+      <div class="metric"><b>1.02%</b><span>CTR</span></div>
+      <div class="metric"><b class="">0</b><span>Δ Clicks</span></div></div>
+      <div class="signal"><b>GSC / Semrush signal:</b> Declining. Declining: impressions -406 (pos 12). Top ranking term: "short hair toppers" (SV 590).</div>
+      <div class="col-body">
+        <div class="kwstrip">
+          <div class="kwstrip-label">Target ranking keywords infused <span>(Semrush · US)</span></div>
+          <div class="chips"><span class="chip"><b>short hair toppers</b><i>SV 590 · p10</i></span><span class="chip"><b>clip on hair topper</b><i>SV 480 · p7</i></span><span class="chip"><b>hair toppers for short hair</b><i>SV 480 · p7</i></span><span class="chip"><b>hair toppers for thin hair</b><i>SV 390 · p20</i></span><span class="chip"><b>clip in hair toppers</b><i>SV 320 · p24</i></span><span class="chip"><b>hair topper real hair</b><i>SV 390 · p36</i></span><span class="chip"><b>wig toppers for women</b><i>SV 260 · p24</i></span></div>
+        </div>
+        <div class="block"><div class="blabel">Above the Grid</div><div class="copy prose"><p>If your own hair is thinning at the part or crown but you're not ready for a full wig, a hair topper is the answer. These clip-in hair toppers for short hair attach to your existing hair and blend in to restore fullness exactly where you need it, natural, comfortable, and completely your own to style.</p><p>Our short hair toppers come in synthetic and real-hair options, with monofilament bases designed for sensitive scalps and a realistic part. Whether you're noticing early thinning or managing ongoing hair loss, our team will help you match base size, color, and coverage, free, and with 45-day returns.</p></div></div>
+        <div class="block"><div class="blabel">Below the Grid, Buyer's Guide</div><div class="copy prose"><p><strong>Finding the right base size.</strong> The base should cover your area of thinning with a little room to spare. Beginning-stage thinning at the part often needs only a small base; more advanced or crown-wide thinning calls for a larger one. When in doubt, size up, extra base blends more naturally.</p><p><strong>Clip-in coverage, your hair on show.</strong> Because a topper hair piece integrates with your own hair around it, blending your color is key. Send us a photo in natural light and we'll match it.</p><p><strong>Comfort for sensitive scalps.</strong> Monofilament bases are hand-knotted so each strand moves freely and sits softly against the skin. Short lengths also weigh less, reducing tension on existing hair. New to toppers? A free consultation makes the first fitting simple.</p></div></div>
+        <div class="note">E-E-A-T: add a licensed-stylist byline + "reviewed for hair-loss suitability" note here, YMYL topic, and this cluster is your differentiation vs. Headcovers on modern, style-aware coverage.</div>
+        <div class="block"><div class="blabel">Internal Links</div><div class="links"><div class="linkrow"><span class="anchor">longer wavy toppers</span><span class="arrow">→</span><span class="target">/collections/toppers-wavy</span><span class="node">Topper · style</span></div><div class="linkrow"><span class="anchor">human hair toppers</span><span class="arrow">→</span><span class="target">/collections/human-hair-toppers</span><span class="node">Topper · fiber</span></div><div class="linkrow"><span class="anchor">wigs for thinning hair</span><span class="arrow">→</span><span class="target">/collections/best-wigs-for-thinning-hair</span><span class="node">Medical</span></div><div class="linkrow"><span class="anchor">hair topper vs wig, which is best</span><span class="arrow">→</span><span class="target">/blogs/faqs-wigs-and-hair-toppers/hair-topper-vs-wig-which-is-best-for-you</span><span class="node">Blog · FAQ</span></div></div></div>
+        <div class="block"><div class="blabel">FAQ, 5 Q&amp;As · add FAQPage schema</div><div class="faq"><div class="faq-q">Are these clip-in hair toppers?</div><div class="faq-a">Yes, our short hair toppers clip securely onto your existing hair with pressure-sensitive clips. They're easy to put on and remove yourself, and blend with your own hair around them.</div><div class="faq-q">Are there hair toppers made for short hair?</div><div class="faq-a">Yes, short-length toppers are designed specifically to blend with shorter styles. They're the lightest and easiest to match, which makes them a popular first topper.</div><div class="faq-q">Do you have hair toppers for thin hair?</div><div class="faq-a">Yes. These toppers are made to cover thinning at the part or crown while your own hair stays on show. A monofilament base gives a natural-looking part over the thin area.</div><div class="faq-q">How do I know what size topper I need?</div><div class="faq-a">Measure the length and width of your area of thinning and choose a base that covers it with a little margin. If you're between sizes, size up, the extra base blends more naturally.</div><div class="faq-q">Do you carry real-hair toppers as well as synthetic?</div><div class="faq-a">Yes, we offer both. Real-hair (human hair) toppers can be heat-styled and blend most seamlessly; synthetic toppers hold their style with less upkeep. Our team can help you decide.</div></div></div>
+      </div>
+    </div>
+    <div class="col" id="c7">
+      <div class="col-head">
+        <div class="col-head-l">
+          <div class="col-num">07</div>
+          <div class="col-name">WigPro Collection</div>
+          <div class="col-url">/collections/wigpro-wig-collection</div>
+        </div>
+        <span class="tag blend">Blended, inclusive</span>
+      </div>
+      <div class="col-metrics">
+      <div class="metric"><b>3,963</b><span>Impr 28d</span></div>
+      <div class="metric"><b>13.4</b><span>Position</span></div>
+      <div class="metric"><b>1.19%</b><span>CTR</span></div>
+      <div class="metric"><b class="up">+14</b><span>Δ Clicks</span></div></div>
+      <div class="signal"><b>GSC / Semrush signal:</b> Low. Low ranking: stuck at pos 13. Top ranking term: "high end wigs" (SV 480).</div>
+      <div class="col-body">
+        <div class="kwstrip">
+          <div class="kwstrip-label">Target ranking keywords infused <span>(Semrush · US)</span></div>
+          <div class="chips"><span class="chip"><b>professional wigs</b><i>SV 210 · p12</i></span><span class="chip"><b>high end wigs</b><i>SV 480 · p52</i></span><span class="chip"><b>wig pro wigs</b><i>SV 210 · p12</i></span><span class="chip"><b>wig pro</b><i>SV 170 · p10</i></span><span class="chip"><b>wigs made in usa</b><i>SV 140 · p2</i></span><span class="chip"><b>branded wigs</b><i>SV 140 · p34</i></span><span class="chip"><b>pro wigs</b><i>SV 140 · p11</i></span></div>
+        </div>
+        <div class="block"><div class="blabel">Above the Grid</div><div class="copy prose"><p>WigPro has earned a loyal following for doing the fundamentals exceptionally well: comfortable caps, natural-looking fibers, and flattering, wearable styles at prices that make sense. These are professional-quality wigs for people who want reliability and value without fuss, a dependable choice whether it's your first wig or your tenth.</p><p>Explore the WigPro range at Wig Studio 1 across synthetic and human hair, in cuts and colors designed for real, everyday life. As one of the well-established branded wigs lines we carry, WigPro balances quality and price beautifully. Not sure which style or cap suits you? Our team offers free consultations, and every order comes with our 45-day return promise.</p></div></div>
+        <div class="block"><div class="blabel">Below the Grid, Buyer's Guide</div><div class="copy prose"><p><strong>What WigPro is known for.</strong> Reliable comfort and value. The line spans easy synthetic styles that need no upkeep and human hair pieces you can restyle, with caps to suit different needs, from budget-friendly basic caps to mono tops for a natural part.</p><p><strong>Who it suits.</strong> WigPro is a smart pick if you want a quality, high-end look without a premium price, or if you're building a rotation and want a dependable everyday option. The classic, versatile styling also makes it a comfortable entry point for first-time wearers.</p><p><strong>Getting the right fit.</strong> Check the cap size and construction on each product page, and reach out if you'd like help matching a color or comparing WigPro to another brand you're considering.</p></div></div>
+        
+        <div class="block"><div class="blabel">Internal Links</div><div class="links"><div class="linkrow"><span class="anchor">all synthetic wigs</span><span class="arrow">→</span><span class="target">/collections/synthetic-wigs</span><span class="node">Fiber</span></div><div class="linkrow"><span class="anchor">human hair wigs</span><span class="arrow">→</span><span class="target">/collections/human-hair-wigs</span><span class="node">Fiber</span></div><div class="linkrow"><span class="anchor">WigPro open box & sale</span><span class="arrow">→</span><span class="target">/collections/wigpro-open-box</span><span class="node">Cross-cut · Outlet</span></div><div class="linkrow"><span class="anchor">the ultimate wig buyer's guide</span><span class="arrow">→</span><span class="target">/blogs/wig-and-hair-topper-education/the-ultimate-wig-buyers-guide</span><span class="node">Blog · guide</span></div></div></div>
+        <div class="block"><div class="blabel">FAQ, 5 Q&amp;As · add FAQPage schema</div><div class="faq"><div class="faq-q">Is WigPro a good value brand?</div><div class="faq-a">Yes, WigPro is known for delivering comfortable caps and natural-looking styles at accessible prices, making it a popular choice for both first-time wearers and everyday rotation pieces.</div><div class="faq-q">Are WigPro wigs professional quality?</div><div class="faq-a">Yes, WigPro is a well-established, branded line built for dependable comfort and a natural look, offering professional-quality construction without a premium price tag.</div><div class="faq-q">Does WigPro make human hair wigs?</div><div class="faq-a">WigPro offers both synthetic and human hair styles. Synthetic options are wash-and-wear; human hair pieces can be heat-styled and restyled. Check each product page for the fiber type.</div><div class="faq-q">What cap constructions does WigPro offer?</div><div class="faq-a">The line spans basic (open) caps for breathability and value, up to monofilament tops for a natural-looking part. Each product page lists the specific cap type.</div><div class="faq-q">Is WigPro a good first wig?</div><div class="faq-a">Yes, its classic, versatile styling and comfortable, accessibly priced caps make WigPro a comfortable, low-risk entry point for first-time wearers.</div></div></div>
+      </div>
+    </div>
+    <div class="col" id="c8">
+      <div class="col-head">
+        <div class="col-head-l">
+          <div class="col-num">08</div>
+          <div class="col-name">Men's Wigs</div>
+          <div class="col-url">/collections/mens-wigs</div>
+        </div>
+        <span class="tag blend">Blended, inclusive</span>
+      </div>
+      <div class="col-metrics">
+      <div class="metric"><b>3,125</b><span>Impr 28d</span></div>
+      <div class="metric"><b>18.9</b><span>Position</span></div>
+      <div class="metric"><b>0.32%</b><span>CTR</span></div>
+      <div class="metric"><b class="up">+6</b><span>Δ Clicks</span></div></div>
+      <div class="signal"><b>GSC / Semrush signal:</b> Low. Low ranking: stuck at pos 19, weak CTR. Top ranking term: "male wigs" (SV 1,900).</div>
+      <div class="col-body">
+        <div class="kwstrip">
+          <div class="kwstrip-label">Target ranking keywords infused <span>(Semrush · US)</span></div>
+          <div class="chips"><span class="chip"><b>wig for men</b><i>SV 1900 · p20</i></span><span class="chip"><b>male wigs</b><i>SV 1900 · p23</i></span><span class="chip"><b>masculine wigs</b><i>SV 1300 · p16</i></span><span class="chip"><b>human hair wigs for men</b><i>SV 1000 · p15</i></span><span class="chip"><b>men's wigs</b><i>SV 880 · p33</i></span><span class="chip"><b>men wig</b><i>SV 880 · p30</i></span><span class="chip"><b>man wigs</b><i>SV 720 · p25</i></span></div>
+        </div>
+        <div class="block"><div class="blabel">Above the Grid</div><div class="copy prose"><p>Men deserve the same natural, comfortable, confidence-restoring options women have long had, and this collection delivers exactly that. Whether you're covering hair loss, thinning, or simply want a fuller head of hair, our men's wigs and hairpieces are built for realism and discretion, with masculine cuts and hairlines that look completely believable.</p><p>Whether you're searching for male wigs, a subtle men's hairpiece, or human hair wigs for men, every style here is chosen for a masculine, age-appropriate look, in synthetic and human hair, with breathable caps and natural front hairlines. It's an under-served category, and we make it easy: our team offers free, confidential consultations to help you find the right cut, coverage, and color, with 45-day returns so you can decide in your own time.</p></div></div>
+        <div class="block"><div class="blabel">Below the Grid, Buyer's Guide</div><div class="copy prose"><p><strong>Full wig or hairpiece?</strong> A full men's wig covers the whole head and suits widespread hair loss or a complete change. A partial hairpiece integrates with your existing hair to fill a specific area, often the crown or front, for a subtler, seamless result.</p><p><strong>What makes it look natural.</strong> A lace or realistic front hairline is essential for men, since the hairline is the giveaway. Look for that plus a cut that matches your face and age. Human hair blends most naturally and can be trimmed by your barber; heat-friendly synthetic is lower-maintenance.</p><p><strong>Comfort and security.</strong> Breathable caps keep you cool, and there are secure attachment options for active days. Not sure where to start? A free, confidential consultation takes the pressure off, we'll walk you through fit, cut, and color privately.</p></div></div>
+        
+        <div class="block"><div class="blabel">Internal Links</div><div class="links"><div class="linkrow"><span class="anchor">human hair options</span><span class="arrow">→</span><span class="target">/collections/human-hair-wigs</span><span class="node">Fiber</span></div><div class="linkrow"><span class="anchor">lace front hairlines</span><span class="arrow">→</span><span class="target">/collections/lace-front-wigs</span><span class="node">Cap construction</span></div><div class="linkrow"><span class="anchor">wigs & toppers for thinning hair</span><span class="arrow">→</span><span class="target">/collections/best-wigs-for-thinning-hair</span><span class="node">Medical</span></div><div class="linkrow"><span class="anchor">monofilament wigs explained</span><span class="arrow">→</span><span class="target">/blogs/faqs-wigs-and-hair-toppers/monofilament-wigs-explained-why-they-look-so-real</span><span class="node">Blog · FAQ</span></div></div></div>
+        <div class="block"><div class="blabel">FAQ, 5 Q&amp;As · add FAQPage schema</div><div class="faq"><div class="faq-q">Do you sell wigs for men?</div><div class="faq-a">Yes, we carry a dedicated collection of men's wigs and hairpieces in synthetic and human hair, with masculine cuts and realistic hairlines designed to look completely natural.</div><div class="faq-q">Do men's wigs look natural?</div><div class="faq-a">Yes, the key is a realistic front hairline (lace or thin-skin) and a masculine cut that suits your face and age. Human hair pieces can be trimmed by your barber for a fully believable result.</div><div class="faq-q">Do you have human hair wigs for men?</div><div class="faq-a">Yes, we offer both synthetic and human hair wigs for men. Human hair blends most naturally and can be barber-trimmed; heat-friendly synthetic is lower-maintenance and more affordable.</div><div class="faq-q">Should I choose a full wig or a hairpiece?</div><div class="faq-a">A full wig covers the whole head for widespread loss or a total change; a partial hairpiece fills a specific area like the crown or front by blending with your existing hair for a subtler look.</div><div class="faq-q">Can I get private help choosing a men's wig?</div><div class="faq-a">Yes. We offer free, confidential consultations to walk you through cut, coverage, color, and fit, with 45-day returns so you can decide comfortably.</div></div></div>
+      </div>
+    </div>
+    <div class="col" id="c9">
+      <div class="col-head">
+        <div class="col-head-l">
+          <div class="col-num">09</div>
+          <div class="col-name">Wigs for Black Women</div>
+          <div class="col-url">/collections/wigs-for-black-women</div>
+        </div>
+        <span class="tag blend">Blended, inclusive</span>
+      </div>
+      <div class="col-metrics">
+      <div class="metric"><b>1,262</b><span>Impr 28d</span></div>
+      <div class="metric"><b>29.9</b><span>Position</span></div>
+      <div class="metric"><b>0.71%</b><span>CTR</span></div>
+      <div class="metric"><b class="">0</b><span>Δ Clicks</span></div></div>
+      <div class="signal"><b>GSC / Semrush signal:</b> Declining. Declining: impressions -1126 (pos 30). Top ranking term: "wigs for black women" (SV 6,600).</div>
+      <div class="col-body">
+        <div class="kwstrip">
+          <div class="kwstrip-label">Target ranking keywords infused <span>(Semrush · US)</span></div>
+          <div class="chips"><span class="chip"><b>wigs for black women</b><i>SV 6600 · p31</i></span><span class="chip"><b>black women's wigs</b><i>SV 1900 · p31</i></span><span class="chip"><b>human hair wigs for black women</b><i>SV 1300 · p34</i></span><span class="chip"><b>wigs for african american females</b><i>SV 1000 · p20</i></span><span class="chip"><b>black womens wigs</b><i>SV 720 · p28</i></span><span class="chip"><b>black hair wig</b><i>SV 1000 · p59</i></span></div>
+        </div>
+        <div class="block"><div class="blabel">Above the Grid</div><div class="copy prose"><p>Finding wigs that flatter deeper skin tones and complement natural texture should never be an afterthought, and this collection puts it front and centre. Our wigs for Black women bring together brand-name styles chosen for rich, true-to-tone colors, natural-looking density, and cuts that suit a range of face shapes, from sleek bobs to voluminous curls and long layers.</p><p>Whether you're after everyday ease, a protective style, or a bold new look, you'll find synthetic, heat-friendly, and human hair wigs for Black women here, all from the trusted brands we carry. Our team offers free consultations to help you match color and cap, and every order is backed by our 45-day return promise.</p></div></div>
+        <div class="block"><div class="blabel">Below the Grid, Buyer's Guide</div><div class="copy prose"><p><strong>Choosing your color and texture.</strong> Look for shades with warm, dimensional depth that read naturally against your skin, and a texture (straight, wavy, or curly) that matches your day-to-day look. Curly and wavy styles give the most natural blend for many African American wearers.</p><p><strong>Synthetic vs. human hair.</strong> Human hair wigs for Black women offer the most styling freedom (you can heat-style and, with a stylist, color them), while pre-set synthetic and heat-friendly styles hold their shape with far less upkeep and cost less.</p><p><strong>Comfort and coverage.</strong> Whether you're covering hair loss or simply love the versatility, monofilament tops and lace fronts give a natural part and hairline. Not sure where to start? Book a free consultation and we'll help you find a style that feels effortlessly you.</p></div></div>
+        
+        <div class="block"><div class="blabel">Internal Links</div><div class="links"><div class="linkrow"><span class="anchor">curly wig styles</span><span class="arrow">→</span><span class="target">/collections/wigs-curly</span><span class="node">Style</span></div><div class="linkrow"><span class="anchor">human hair options</span><span class="arrow">→</span><span class="target">/collections/human-hair-wigs</span><span class="node">Fiber</span></div><div class="linkrow"><span class="anchor">lace front hairlines</span><span class="arrow">→</span><span class="target">/collections/lace-front-wigs</span><span class="node">Cap construction</span></div><div class="linkrow"><span class="anchor">how to choose your wig color online</span><span class="arrow">→</span><span class="target">/blogs/wig-and-hair-topper-education/how-to-choose-the-right-wig-color-online</span><span class="node">Blog · education</span></div></div></div>
+        <div class="block"><div class="blabel">FAQ, 5 Q&amp;As · add FAQPage schema</div><div class="faq"><div class="faq-q">Do you carry human hair wigs for Black women?</div><div class="faq-a">Yes, we carry human hair wigs for Black women alongside synthetic and heat-friendly options. Human hair gives the most styling freedom, while synthetic holds its style with less upkeep.</div><div class="faq-q">What wigs suit African American hair textures best?</div><div class="faq-a">Curly and wavy styles tend to blend most naturally, though the right choice depends on the look you want. Our team can help you match texture, color, and cap on a free consultation.</div><div class="faq-q">Do you have curly and wavy textured wigs?</div><div class="faq-a">Yes, this collection includes curly, wavy, and straight styles in a range of lengths, so you can match the wig to your natural texture or try something new.</div><div class="faq-q">Which cap type looks most natural?</div><div class="faq-a">A monofilament top gives a natural-looking part and a lace front gives a realistic hairline. Together they create the most undetectable result, which many wearers prefer.</div><div class="faq-q">Can you help me match my color?</div><div class="faq-a">Absolutely. Send our team a photo of your hair in natural light and we'll recommend the closest shade before you buy, free of charge.</div></div></div>
+      </div>
+    </div><div class="band"><div class="band-title"><span class="p">P2</span>Strong Upside</div><div class="band-sub">Real volume capped by rank, or slipping and worth defending</div></div>
+    <div class="col" id="c10">
+      <div class="col-head">
+        <div class="col-head-l">
+          <div class="col-num">10</div>
+          <div class="col-name">Best Wigs for Thinning Hair</div>
+          <div class="col-url">/collections/best-wigs-for-thinning-hair</div>
+        </div>
+        <span class="tag med">Medical / hair-loss</span>
+      </div>
+      <div class="col-metrics">
+      <div class="metric"><b>2,909</b><span>Impr 28d</span></div>
+      <div class="metric"><b>10.1</b><span>Position</span></div>
+      <div class="metric"><b>1.27%</b><span>CTR</span></div>
+      <div class="metric"><b class="up">+15</b><span>Δ Clicks</span></div></div>
+      <div class="signal"><b>GSC / Semrush signal:</b> Low. Low ranking: stuck at pos 10. Top ranking term: "wigs for hair thinning" (SV 720).</div>
+      <div class="col-body">
+        <div class="kwstrip">
+          <div class="kwstrip-label">Target ranking keywords infused <span>(Semrush · US)</span></div>
+          <div class="chips"><span class="chip"><b>wigs for hair thinning</b><i>SV 720 · p13</i></span><span class="chip"><b>wigs for women with thinning hair</b><i>SV 210 · p1</i></span><span class="chip"><b>wigs thinning hair</b><i>SV 170 · p1</i></span><span class="chip"><b>thin hair wigs</b><i>SV 170 · p10</i></span><span class="chip"><b>thin wigs</b><i>SV 170 · p9</i></span><span class="chip"><b>wigs for women with thin hair</b><i>SV 170 · p13</i></span><span class="chip"><b>hair wigs for thinning hair</b><i>SV 170 · p17</i></span></div>
+        </div>
+        <div class="block"><div class="blabel">Above the Grid</div><div class="copy prose"><p>Noticing more scalp at the part, less volume than you used to have, or hair loss from a health condition or treatment? You're not alone, and you have gentle, beautiful options. This collection brings together wigs for women with thinning hair, chosen for comfort, natural coverage, and caps designed for sensitive scalps.</p><p>Whether you want a topper to add fullness where your own hair has thinned, or a full wig for complete, worry-free coverage, we'll help you find a fit that feels like <em>you</em>, not a compromise. Our thin hair wigs range from lightweight lace fronts to soft mono tops, and free, judgment-free consultations plus 45-day returns mean you can take the decision at your own pace.</p></div></div>
+        <div class="block"><div class="blabel">Below the Grid, Buyer's Guide</div><div class="copy prose"><p><strong>Topper or full wig?</strong> If you still have healthy hair around a thinning part or crown, a topper clips in to add volume right where it's needed and lets your own hair stay on show. If thinning is widespread or you'd prefer the ease of complete coverage, a full wig removes the guesswork.</p><p><strong>Comfort comes first.</strong> For thin or fine hair, look for monofilament tops and hand-tied caps, breathable, lightweight, and soft against a tender scalp. A lace front adds a natural hairline. Many wearers find these constructions comfortable enough for all-day wear.</p><p><strong>You don't have to choose alone.</strong> Our team includes people who understand hair loss personally. Book a free consultation and we'll talk through coverage, comfort, and color with care and zero pressure.</p></div></div>
+        <div class="note">E-E-A-T (required): licensed-stylist byline, a "medically-aware review" line, and links to reputable non-commercial hair-loss resources. No treat/cure/prevent language. Strongest medical-audience ranking asset, protect its integrity.</div>
+        <div class="block"><div class="blabel">Internal Links</div><div class="links"><div class="linkrow"><span class="anchor">short hair toppers</span><span class="arrow">→</span><span class="target">/collections/toppers-short-length</span><span class="node">Topper stage</span></div><div class="linkrow"><span class="anchor">monofilament wigs for comfort</span><span class="arrow">→</span><span class="target">/collections/monofilament-wigs</span><span class="node">Cap construction</span></div><div class="linkrow"><span class="anchor">human hair options</span><span class="arrow">→</span><span class="target">/collections/human-hair-wigs</span><span class="node">Fiber</span></div><div class="linkrow"><span class="anchor">real hair loss stories from our community</span><span class="arrow">→</span><span class="target">/blogs/real-hair-loss-stories</span><span class="node">Blog · stories</span></div></div></div>
+        <div class="block"><div class="blabel">FAQ, 5 Q&amp;As · add FAQPage schema</div><div class="faq"><div class="faq-q">What are the best wigs for women with thinning hair?</div><div class="faq-a">The most comfortable choices have a monofilament top or hand-tied cap, breathable, lightweight, and gentle on the scalp, often with a lace front for a natural hairline. Whether a topper or full wig is best depends on how widespread the thinning is.</div><div class="faq-q">What kind of wig is best for a sensitive scalp?</div><div class="faq-a">Wigs with a monofilament top or hand-tied cap are the gentlest, breathable, lightweight, and soft against the skin, which many wearers with sensitive scalps find comfortable for all-day wear.</div><div class="faq-q">Should I choose a topper or a full wig for thinning hair?</div><div class="faq-a">If you have healthy hair around a thinning area, a topper adds volume where needed while keeping your own hair visible. If thinning is widespread or you prefer complete ease, a full wig gives worry-free coverage.</div><div class="faq-q">Do you have wigs for fine or thin hair specifically?</div><div class="faq-a">Yes, this collection focuses on thin hair wigs and toppers chosen for gentle, natural coverage and lightweight comfort, so they don't add bulk or tension for those with fine or thinning hair.</div><div class="faq-q">Can I get help choosing if I'm losing my hair?</div><div class="faq-a">Absolutely. We offer free, no-pressure consultations, and our team includes people who understand hair loss firsthand. We'll help you find comfort, coverage, and color at your own pace.</div></div></div>
+      </div>
+    </div>
+    <div class="col" id="c11">
+      <div class="col-head">
+        <div class="col-head-l">
+          <div class="col-num">11</div>
+          <div class="col-name">Wigs With Bangs</div>
+          <div class="col-url">/collections/wigs-with-bangs</div>
+        </div>
+        <span class="tag fash">Fashion / style</span>
+      </div>
+      <div class="col-metrics">
+      <div class="metric"><b>2,870</b><span>Impr 28d</span></div>
+      <div class="metric"><b>12.8</b><span>Position</span></div>
+      <div class="metric"><b>0.17%</b><span>CTR</span></div>
+      <div class="metric"><b class="dn">-9</b><span>Δ Clicks</span></div></div>
+      <div class="signal"><b>GSC / Semrush signal:</b> Declining. Declining: clicks -9 (pos 13). Top ranking term: "wigs with bangs" (SV 2,400).</div>
+      <div class="col-body">
+        <div class="kwstrip">
+          <div class="kwstrip-label">Target ranking keywords infused <span>(Semrush · US)</span></div>
+          <div class="chips"><span class="chip"><b>wigs with bangs</b><i>SV 2400 · p35</i></span><span class="chip"><b>bangs hair wig</b><i>SV 1300 · p10</i></span><span class="chip"><b>wigs with bangs human hair</b><i>SV 880 · p20</i></span><span class="chip"><b>synthetic wigs with bangs</b><i>SV 390 · p6</i></span><span class="chip"><b>bangs wig</b><i>SV 590 · p17</i></span><span class="chip"><b>lace front wigs with bangs</b><i>SV 260 · p13</i></span><span class="chip"><b>short wigs with bangs</b><i>SV 260 · p15</i></span></div>
+        </div>
+        <div class="block"><div class="blabel">Above the Grid</div><div class="copy prose"><p>Bangs change everything, they frame the face, soften the features, and can take years off your look in an instant. Wigs with bangs give you a fringe without the commitment of cutting your own hair, and they come with a practical bonus: bangs beautifully conceal the front hairline, making the wig look even more natural and secure.</p><p>Our collection features every kind of fringe, blunt, side-swept, wispy, and curtain, across short, medium, and long styles, including synthetic wigs with bangs, human hair options, and lace front wigs with bangs. Whichever face shape you have, there's a bang to flatter it. Not sure which fringe suits you? Our stylists will help you choose on a free consultation, with 45-day returns.</p></div></div>
+        <div class="block"><div class="blabel">Below the Grid, Buyer's Guide</div><div class="copy prose"><p><strong>Choosing your fringe by face shape.</strong> Side-swept bangs flatter almost everyone and are especially kind to round and square faces. Blunt bangs suit oval and longer faces and make a bold statement. Wispy or curtain bangs are the softest and most forgiving, framing the face without heaviness.</p><p><strong>The hairline bonus.</strong> Because a fringe covers the front of the cap, wigs with bangs are among the most natural-looking and beginner-friendly styles, there's simply less hairline to blend.</p><p><strong>Keeping bangs neat.</strong> Bangs sit against the skin and can pick up oils, so refresh them with dry shampoo or a quick wig-safe wash more often than the rest. On human hair or heat-friendly styles, you can trim and shape the fringe, go slowly, a little at a time.</p></div></div>
+        <div class="note">CTR is the problem here (0.17%, falling). Copy helps relevance, but the fastest win is the stronger meta + Review schema to lift click-through, the page has the impressions, it's losing the click.</div>
+        <div class="block"><div class="blabel">Internal Links</div><div class="links"><div class="linkrow"><span class="anchor">bob styles</span><span class="arrow">→</span><span class="target">/collections/bob-wigs</span><span class="node">Style</span></div><div class="linkrow"><span class="anchor">shag wigs</span><span class="arrow">→</span><span class="target">/collections/shag-wigs</span><span class="node">Style</span></div><div class="linkrow"><span class="anchor">pixie cuts</span><span class="arrow">→</span><span class="target">/collections/pixie-cut-wigs</span><span class="node">Style</span></div><div class="linkrow"><span class="anchor">fixing fringe flop</span><span class="arrow">→</span><span class="target">/blogs/wig-studio-1-blog/fixing-fringe-flop</span><span class="node">Blog · styling</span></div></div></div>
+        <div class="block"><div class="blabel">FAQ, 5 Q&amp;As · add FAQPage schema</div><div class="faq"><div class="faq-q">Do you have wigs with bangs in human hair?</div><div class="faq-a">Yes, we carry wigs with bangs in human hair, synthetic, and lace front. Human hair fringes can be trimmed and shaped; synthetic fringes hold their style with no effort.</div><div class="faq-q">Do you carry lace front wigs with bangs?</div><div class="faq-a">Yes, lace front wigs with bangs combine a natural front hairline with a face-framing fringe. Many wearers find the fringe makes blending even easier.</div><div class="faq-q">Which bangs are most flattering?</div><div class="faq-a">Side-swept bangs flatter almost everyone and suit round and square faces; blunt bangs make a statement on oval and longer faces; wispy or curtain bangs are the softest and most forgiving.</div><div class="faq-q">Are wigs with bangs easier for beginners?</div><div class="faq-a">Yes, a fringe covers the front of the cap, so there's less hairline to blend, making these among the most natural-looking and beginner-friendly styles.</div><div class="faq-q">Can I trim the bangs on my wig?</div><div class="faq-a">On human hair and heat-friendly styles, yes, trim a little at a time. For standard synthetic, be cautious: the cut is permanent, so it's safest to have a stylist shape it.</div></div></div>
+      </div>
+    </div>
+    <div class="col" id="c12">
+      <div class="col-head">
+        <div class="col-head-l">
+          <div class="col-num">12</div>
+          <div class="col-name">Bob Wigs</div>
+          <div class="col-url">/collections/bob-wigs</div>
+        </div>
+        <span class="tag fash">Fashion / style</span>
+      </div>
+      <div class="col-metrics">
+      <div class="metric"><b>2,660</b><span>Impr 28d</span></div>
+      <div class="metric"><b>14.5</b><span>Position</span></div>
+      <div class="metric"><b>0.41%</b><span>CTR</span></div>
+      <div class="metric"><b class="up">+9</b><span>Δ Clicks</span></div></div>
+      <div class="signal"><b>GSC / Semrush signal:</b> Low. Low ranking: stuck at pos 15, weak CTR. Top ranking term: "bob wig" (SV 8,100).</div>
+      <div class="col-body">
+        <div class="kwstrip">
+          <div class="kwstrip-label">Target ranking keywords infused <span>(Semrush · US)</span></div>
+          <div class="chips"><span class="chip"><b>bob wig</b><i>SV 8100 · p4</i></span><span class="chip"><b>bob wigs</b><i>SV 2900 · p13</i></span><span class="chip"><b>bob hairstyles wigs</b><i>SV 1900 · p31</i></span><span class="chip"><b>bob style wigs</b><i>SV 480 · p13</i></span><span class="chip"><b>wigs bob</b><i>SV 320 · p11</i></span><span class="chip"><b>long bob wig</b><i>SV 210 · p15</i></span><span class="chip"><b>bob cut wigs</b><i>SV 210 · p13</i></span></div>
+        </div>
+        <div class="block"><div class="blabel">Above the Grid</div><div class="copy prose"><p>The bob is the little black dress of haircuts, timeless, universally flattering, and always in style. Bob wigs deliver that polished look instantly, whether you love a sharp blunt cut, a soft angled shape, or a breezy long bob. Elegant enough for the office and easy enough for every day.</p><p>Our bob wigs run from chin-length classics to longer lobs, in straight, wavy, and textured bob-cut styles across synthetic, heat-friendly, and human hair. Choose a shape that frames your face and suits your routine, and lean on our free consultations if you'd like a second opinion. Every order is protected by 45-day returns.</p></div></div>
+        <div class="block"><div class="blabel">Below the Grid, Buyer's Guide</div><div class="copy prose"><p><strong>Choosing your bob.</strong> A blunt, one-length bob reads sharp and modern and adds the look of thickness, great for fine hair. An angled or A-line bob is softer and elongates the face. A wavy long bob is the most forgiving and effortless of all.</p><p><strong>Length and face shape.</strong> Chin-length bobs highlight cheekbones and suit oval and heart shapes; a longer bob flatters rounder faces by drawing the eye down. Adding bangs? A bob with a fringe frames beautifully and hides the hairline.</p><p><strong>Keeping the shape.</strong> Synthetic bob wigs hold their blunt line perfectly with no styling. Human hair bobs can be smoothed or waved to taste. Store on a stand to protect that clean bob silhouette between wears.</p></div></div>
+        
+        <div class="block"><div class="blabel">Internal Links</div><div class="links"><div class="linkrow"><span class="anchor">pixie cuts</span><span class="arrow">→</span><span class="target">/collections/pixie-cut-wigs</span><span class="node">Style</span></div><div class="linkrow"><span class="anchor">wigs with bangs</span><span class="arrow">→</span><span class="target">/collections/wigs-with-bangs</span><span class="node">Style</span></div><div class="linkrow"><span class="anchor">wavy styles</span><span class="arrow">→</span><span class="target">/collections/wigs-curly</span><span class="node">Style</span></div><div class="linkrow"><span class="anchor">heat-friendly bobs</span><span class="arrow">→</span><span class="target">/collections/heat-defiant-wigs</span><span class="node">Fiber (HF)</span></div></div></div>
+        <div class="block"><div class="blabel">FAQ, 5 Q&amp;As · add FAQPage schema</div><div class="faq"><div class="faq-q">What styles of bob wigs do you carry?</div><div class="faq-a">We carry the full range, blunt classic bobs, angled A-line bobs, bob-cut styles, and longer bobs (lobs), in straight, wavy, and textured finishes across synthetic and human hair.</div><div class="faq-q">Do you have long bob wigs?</div><div class="faq-a">Yes, our long bob (lob) styles graze the shoulders and are among the most forgiving, effortless shapes, flattering for most face shapes.</div><div class="faq-q">Which bob wig is most flattering?</div><div class="faq-a">It depends on your face shape, chin-length bobs highlight cheekbones and suit oval and heart faces, while a longer bob flatters rounder faces. A blunt cut adds the look of thickness for fine hair.</div><div class="faq-q">Do bob wigs hold their shape?</div><div class="faq-a">Synthetic bob wigs keep their blunt, clean line with no styling and bounce back after washing. Human hair bobs can be restyled but need smoothing after each wash.</div><div class="faq-q">Can I get a bob wig with bangs?</div><div class="faq-a">Yes, many bob styles come with a built-in fringe, which frames the face beautifully and conveniently conceals the hairline.</div></div></div>
+      </div>
+    </div>
+    <div class="col" id="c13">
+      <div class="col-head">
+        <div class="col-head-l">
+          <div class="col-num">13</div>
+          <div class="col-name">Average to Large Cap Wigs</div>
+          <div class="col-url">/collections/wigs-average-large-cap-size</div>
+        </div>
+        <span class="tag blend">Blended, inclusive</span>
+      </div>
+      <div class="col-metrics">
+      <div class="metric"><b>2,472</b><span>Impr 28d</span></div>
+      <div class="metric"><b>16.7</b><span>Position</span></div>
+      <div class="metric"><b>0.97%</b><span>CTR</span></div>
+      <div class="metric"><b class="up">+3</b><span>Δ Clicks</span></div></div>
+      <div class="signal"><b>GSC / Semrush signal:</b> Low. Low ranking: stuck at pos 17. Top ranking term: "big for hair" (SV 880).</div>
+      <div class="col-body">
+        <div class="kwstrip">
+          <div class="kwstrip-label">Target ranking keywords infused <span>(Semrush · US)</span></div>
+          <div class="chips"><span class="chip"><b>large cap wigs</b><i>SV 590 · p21</i></span><span class="chip"><b>wigs for large heads</b><i>SV 480 · p13</i></span><span class="chip"><b>wigs for big heads</b><i>SV 480 · p27</i></span><span class="chip"><b>big cap wigs</b><i>SV 320 · p16</i></span><span class="chip"><b>large cap wig</b><i>SV 260 · p6</i></span><span class="chip"><b>large capped wigs</b><i>SV 210 · p19</i></span><span class="chip"><b>large wigs</b><i>SV 170 · p18</i></span></div>
+        </div>
+        <div class="block"><div class="blabel">Above the Grid</div><div class="copy prose"><p>If standard wigs feel tight, ride up, or leave marks by the end of the day, the cap is simply too small, and this collection fixes that. Our average to large cap wigs are built with a roomier circumference and generous, adjustable construction, so wigs for large heads sit comfortably and securely without pinching.</p><p>You'll find large cap wigs across synthetic, heat-friendly, and human hair, in the same on-trend cuts and colors as our standard range, just sized to fit. If you've struggled to find wigs for big heads that feel right, our team can help you measure and choose, backed by our 45-day return promise.</p></div></div>
+        <div class="block"><div class="blabel">Below the Grid, Buyer's Guide</div><div class="copy prose"><p><strong>How to know if you need a larger cap.</strong> Measure the circumference of your head with a soft tape, around the hairline, above the ears, and around the nape. Anything above roughly 22.5 inches usually calls for a large cap wig; between 21.5 and 22.5 sits in the average-to-large range this collection covers.</p><p><strong>What makes a large cap comfortable.</strong> Look for adjustable straps or hooks at the nape, stretch wefting, and an open or wefted cap for breathability. These let you fine-tune the fit and keep the wig cool and secure through a full day.</p><p><strong>Still between sizes?</strong> If you're near the top of the average range or carry thick hair underneath, sizing up prevents that tight, headache-inducing fit. Not sure? A free consultation and a quick measurement will settle it. You can also compare our petite and large cap ranges.</p></div></div>
+        
+        <div class="block"><div class="blabel">Internal Links</div><div class="links"><div class="linkrow"><span class="anchor">petite cap wigs</span><span class="arrow">→</span><span class="target">/collections/petite-wigs</span><span class="node">Cap size</span></div><div class="linkrow"><span class="anchor">largest cap wigs</span><span class="arrow">→</span><span class="target">/collections/large-cap-wigs</span><span class="node">Cap size</span></div><div class="linkrow"><span class="anchor">monofilament caps</span><span class="arrow">→</span><span class="target">/collections/monofilament-wigs</span><span class="node">Cap construction</span></div><div class="linkrow"><span class="anchor">the four-finger rule for wig fit</span><span class="arrow">→</span><span class="target">/blogs/wig-and-hair-topper-education/what-is-the-four-finger-rule-for-wigs-a-simple-guide-for-beginners</span><span class="node">Blog · fit</span></div></div></div>
+        <div class="block"><div class="blabel">FAQ, 5 Q&amp;As · add FAQPage schema</div><div class="faq"><div class="faq-q">How do I know if I need a large cap wig?</div><div class="faq-a">Measure your head's circumference with a soft tape around the hairline, above the ears, and around the nape. Above about 22.5 inches usually needs a large cap; 21.5 to 22.5 fits this average-to-large range.</div><div class="faq-q">Do you have wigs for large heads and big heads?</div><div class="faq-a">Yes, this collection is dedicated to wigs for large and big heads, built with a roomier circumference and adjustable construction so they fit comfortably without pinching.</div><div class="faq-q">How do I measure my head for a wig?</div><div class="faq-a">Use a soft measuring tape around your head where the wig sits: across the front hairline, above the ears, and around the nape. Compare the total to each wig's cap size.</div><div class="faq-q">Are large cap wigs adjustable?</div><div class="faq-a">Most have adjustable straps or hooks at the nape that let you tighten or loosen the fit by up to an inch, so you can fine-tune the comfort.</div><div class="faq-q">What is the difference between average and large cap?</div><div class="faq-a">Average caps fit most head sizes (around 21.5 inches); large caps add roughly an inch of circumference for larger heads or those with thick hair underneath.</div></div></div>
+      </div>
+    </div>
+    <div class="col" id="c14">
+      <div class="col-head">
+        <div class="col-head-l">
+          <div class="col-num">14</div>
+          <div class="col-name">Petite Wigs</div>
+          <div class="col-url">/collections/petite-wigs</div>
+        </div>
+        <span class="tag blend">Blended, inclusive</span>
+      </div>
+      <div class="col-metrics">
+      <div class="metric"><b>2,449</b><span>Impr 28d</span></div>
+      <div class="metric"><b>16.4</b><span>Position</span></div>
+      <div class="metric"><b>1.10%</b><span>CTR</span></div>
+      <div class="metric"><b class="up">+12</b><span>Δ Clicks</span></div></div>
+      <div class="signal"><b>GSC / Semrush signal:</b> Low. Low ranking: stuck at pos 16. Top ranking term: "wigs for small heads" (SV 720).</div>
+      <div class="col-body">
+        <div class="kwstrip">
+          <div class="kwstrip-label">Target ranking keywords infused <span>(Semrush · US)</span></div>
+          <div class="chips"><span class="chip"><b>wigs for small heads</b><i>SV 720 · p16</i></span><span class="chip"><b>petite wigs</b><i>SV 720 · p25</i></span><span class="chip"><b>petite wigs for small heads</b><i>SV 320 · p13</i></span><span class="chip"><b>wigs for petite heads</b><i>SV 320 · p21</i></span><span class="chip"><b>small cap wigs</b><i>SV 260 · p21</i></span><span class="chip"><b>petite wigs for women</b><i>SV 210 · p20</i></span><span class="chip"><b>petite human hair wigs</b><i>SV 140 · p16</i></span></div>
+        </div>
+        <div class="block"><div class="blabel">Above the Grid</div><div class="copy prose"><p>If wigs tend to slip, spin, or swamp your face, the cap is too big, and a petite wig solves it. Made on a smaller circumference, our petite wigs give a snug, secure, natural-looking fit for smaller head sizes, so the style sits where it should instead of overwhelming your features.</p><p>This collection gathers wigs for small heads across synthetic, heat-friendly, and human hair, in the same flattering cuts and colors as our standard range, just scaled to fit. If you've given up on wigs for petite heads that stay put, our team can help you measure and choose, with our 45-day return promise on every order.</p></div></div>
+        <div class="block"><div class="blabel">Below the Grid, Buyer's Guide</div><div class="copy prose"><p><strong>How to know if you need a petite cap.</strong> Measure your head's circumference around the hairline, above the ears, and around the nape. A total under roughly 21 inches usually calls for a petite (small) cap wig, which prevents the slipping and gapping a standard cap can cause on a smaller head.</p><p><strong>What makes a petite wig fit well.</strong> Beyond the smaller circumference, look for adjustable straps to tighten further, and a secure cap construction. A well-fitting petite cap feels weightless and stays in place without constant readjusting.</p><p><strong>Prefer human hair?</strong> We carry petite human hair wigs for the most natural movement and restyling freedom, as well as easy-care synthetic petite styles. Not sure of your size? A free consultation and a quick measurement will confirm it, and you can compare our average and large cap ranges too.</p></div></div>
+        
+        <div class="block"><div class="blabel">Internal Links</div><div class="links"><div class="linkrow"><span class="anchor">average to large cap wigs</span><span class="arrow">→</span><span class="target">/collections/wigs-average-large-cap-size</span><span class="node">Cap size</span></div><div class="linkrow"><span class="anchor">human hair wigs</span><span class="arrow">→</span><span class="target">/collections/human-hair-wigs</span><span class="node">Fiber</span></div><div class="linkrow"><span class="anchor">monofilament caps</span><span class="arrow">→</span><span class="target">/collections/monofilament-wigs</span><span class="node">Cap construction</span></div><div class="linkrow"><span class="anchor">the four-finger rule for wig fit</span><span class="arrow">→</span><span class="target">/blogs/wig-and-hair-topper-education/what-is-the-four-finger-rule-for-wigs-a-simple-guide-for-beginners</span><span class="node">Blog · fit</span></div></div></div>
+        <div class="block"><div class="blabel">FAQ, 5 Q&amp;As · add FAQPage schema</div><div class="faq"><div class="faq-q">What is a petite wig?</div><div class="faq-a">A petite wig is built on a smaller-than-average cap circumference (usually under about 21 inches) so it fits smaller head sizes snugly and naturally, without slipping or spinning.</div><div class="faq-q">Do you have wigs for small heads?</div><div class="faq-a">Yes, this collection is dedicated to wigs for small and petite heads, scaled down so the style sits securely and doesn't overwhelm your features.</div><div class="faq-q">How do I know if I need a petite cap?</div><div class="faq-a">Measure your head's circumference around the hairline, above the ears, and around the nape. A total under roughly 21 inches usually means a petite cap will fit best.</div><div class="faq-q">Do petite wigs come in human hair?</div><div class="faq-a">Yes, we carry petite human hair wigs for natural movement and restyling freedom, as well as easy-care synthetic petite styles.</div><div class="faq-q">Can a petite wig be adjusted smaller?</div><div class="faq-a">Most petite wigs have adjustable straps at the nape that let you tighten the fit further for an even more secure hold.</div></div></div>
+      </div>
+    </div>
+    <div class="col" id="c15">
+      <div class="col-head">
+        <div class="col-head-l">
+          <div class="col-num">15</div>
+          <div class="col-name">Human Hair Toppers</div>
+          <div class="col-url">/collections/human-hair-toppers</div>
+        </div>
+        <span class="tag med">Medical / hair-loss</span>
+      </div>
+      <div class="col-metrics">
+      <div class="metric"><b>2,304</b><span>Impr 28d</span></div>
+      <div class="metric"><b>19.6</b><span>Position</span></div>
+      <div class="metric"><b>0.30%</b><span>CTR</span></div>
+      <div class="metric"><b class="dn">-9</b><span>Δ Clicks</span></div></div>
+      <div class="signal"><b>GSC / Semrush signal:</b> Declining. Declining: clicks -9 (pos 20). Top ranking term: "hair toppers" (SV 9,900).</div>
+      <div class="col-body">
+        <div class="kwstrip">
+          <div class="kwstrip-label">Target ranking keywords infused <span>(Semrush · US)</span></div>
+          <div class="chips"><span class="chip"><b>hair toppers</b><i>SV 9900 · p24</i></span><span class="chip"><b>hair topper</b><i>SV 6600 · p25</i></span><span class="chip"><b>human hair toppers</b><i>SV 4400 · p1</i></span><span class="chip"><b>hair toppers human hair</b><i>SV 2400 · p1</i></span><span class="chip"><b>human hair topper</b><i>SV 2400 · p3</i></span><span class="chip"><b>real hair toppers</b><i>SV 720 · p1</i></span><span class="chip"><b>wig toppers</b><i>SV 1600 · p25</i></span></div>
+        </div>
+        <div class="block"><div class="blabel">Above the Grid</div><div class="copy prose"><p>A human hair topper is the most seamless way to add volume where your own hair has thinned. Because these are real hair toppers, they blend into your natural texture, catch light the same way, and can be curled, straightened, or (with a stylist) colored to match perfectly, so no one can tell where your hair ends and the topper begins.</p><p>Our human hair toppers feature monofilament bases designed for sensitive scalps and a realistic part, in sizes for the part, crown, or wider coverage. It's an investment in the most natural result possible, and our team will match your color and size for free, with 45-day returns.</p></div></div>
+        <div class="block"><div class="blabel">Below the Grid, Buyer's Guide</div><div class="copy prose"><p><strong>Why human hair for a topper.</strong> Blending is everything with a hair topper, and human hair blends into your own hair better than any synthetic, same movement, same shine, same response to heat tools. For a topper you'll wear daily and want invisible, it's worth the investment.</p><p><strong>Sizing for your coverage.</strong> Match the base to your area of thinning with a little room to spare. A small base suits early thinning at the part; larger bases cover the crown or wider loss. Size up if unsure.</p><p><strong>Care, like your own hair.</strong> Wash with sulfate-free wig products, air-dry when you can, and re-style after washing. For color, always use a stylist experienced with hair pieces. Want us to match your shade first? Send a natural-light photo and book a free consultation.</p></div></div>
+        <div class="note">Priority fix: dropping fastest of the toppers. Pair the refresh with internal links from the higher-authority /human-hair-wigs and /toppers-short-length pages to arrest the slide.</div>
+        <div class="block"><div class="blabel">Internal Links</div><div class="links"><div class="linkrow"><span class="anchor">short-length toppers</span><span class="arrow">→</span><span class="target">/collections/toppers-short-length</span><span class="node">Topper stage</span></div><div class="linkrow"><span class="anchor">wavy toppers</span><span class="arrow">→</span><span class="target">/collections/toppers-wavy</span><span class="node">Topper · style</span></div><div class="linkrow"><span class="anchor">all human hair wigs</span><span class="arrow">→</span><span class="target">/collections/human-hair-wigs</span><span class="node">Fiber</span></div><div class="linkrow"><span class="anchor">wigs & toppers for thinning hair</span><span class="arrow">→</span><span class="target">/collections/best-wigs-for-thinning-hair</span><span class="node">Medical</span></div></div></div>
+        <div class="block"><div class="blabel">FAQ, 5 Q&amp;As · add FAQPage schema</div><div class="faq"><div class="faq-q">Are human hair toppers made from real hair?</div><div class="faq-a">Yes, our human hair toppers are 100% real hair, which is what lets them blend so seamlessly with your own hair and be heat-styled and color-matched for an invisible result.</div><div class="faq-q">Are human hair toppers worth the extra cost?</div><div class="faq-a">For a topper you'll wear daily, yes, human hair blends into your own hair more seamlessly than synthetic and can be heat-styled and color-matched, giving the most natural result.</div><div class="faq-q">Can I heat-style a human hair topper?</div><div class="faq-a">Yes. Because it's real hair, you can curl, straighten, and blow-dry it just like your own, always use a heat protectant and moderate temperatures to preserve the hair.</div><div class="faq-q">What size hair topper do I need?</div><div class="faq-a">Match the base to your area of thinning with a little margin. A smaller base suits early thinning at the part; a larger base covers the crown or wider loss. When in doubt, size up for a more natural blend.</div><div class="faq-q">How do I match a topper to my hair color?</div><div class="faq-a">Send our team a photo of your hair in natural light. We'll recommend the closest shade, and a stylist can custom-color a human hair topper for an exact match.</div></div></div>
+      </div>
+    </div>
+    <div class="col" id="c16">
+      <div class="col-head">
+        <div class="col-head-l">
+          <div class="col-num">16</div>
+          <div class="col-name">Heat Defiant Wigs</div>
+          <div class="col-url">/collections/heat-defiant-wigs</div>
+        </div>
+        <span class="tag fash">Fashion / style</span>
+      </div>
+      <div class="col-metrics">
+      <div class="metric"><b>2,242</b><span>Impr 28d</span></div>
+      <div class="metric"><b>12.1</b><span>Position</span></div>
+      <div class="metric"><b>0.31%</b><span>CTR</span></div>
+      <div class="metric"><b class="dn">-1</b><span>Δ Clicks</span></div></div>
+      <div class="signal"><b>GSC / Semrush signal:</b> Low. Low ranking: stuck at pos 12, weak CTR. Top ranking term: "heat friendly synthetic wigs" (SV 720).</div>
+      <div class="col-body">
+        <div class="kwstrip">
+          <div class="kwstrip-label">Target ranking keywords infused <span>(Semrush · US)</span></div>
+          <div class="chips"><span class="chip"><b>heat friendly synthetic wigs</b><i>SV 720 · p14</i></span><span class="chip"><b>heat resistant wigs</b><i>SV 480 · p1</i></span><span class="chip"><b>heat proof wigs</b><i>SV 480 · p4</i></span><span class="chip"><b>heat tolerant wigs</b><i>SV 320 · p1</i></span><span class="chip"><b>heat friendly wigs</b><i>SV 390 · p10</i></span><span class="chip"><b>heat resistant synthetic wig</b><i>SV 480 · p9</i></span><span class="chip"><b>heat protectant for synthetic hair</b><i>SV 320 · p23</i></span></div>
+        </div>
+        <div class="block"><div class="blabel">Above the Grid</div><div class="copy prose"><p>Heat defiant wigs give you the best of both worlds: the easy, affordable, hold-its-shape convenience of synthetic hair, plus the freedom to style with heat like human hair. Made from heat friendly synthetic fiber, these heat resistant wigs let you curl, flat-iron, and reshape your look, then return to their styled state after a wash, without the maintenance or price of human hair.</p><p>Our heat defiant collection spans 20+ brands and every length, so you can change your wave today and go sleek tomorrow. These heat tolerant, heat proof styles are the ideal choice for anyone who loves versatility but wants a wig that's forgiving to live with. New to heat styling on a wig? Our team will show you how, free.</p></div></div>
+        <div class="block"><div class="blabel">Below the Grid, Buyer's Guide</div><div class="copy prose"><p><strong>How heat-friendly fiber works.</strong> Unlike standard synthetic, which melts under heat, heat-defiant fiber tolerates low-to-moderate temperatures, so you can curl or straighten it. The golden rule: start low (around 250 to 280°F), test a small section, and never exceed the maker's limit. A heat protectant made for synthetic hair helps.</p><p><strong>Heat defiant vs. human hair.</strong> Heat friendly synthetic costs far less and holds a wash-and-wear style with little effort, but it can't take the high heat or repeated coloring human hair can, and has a shorter styling lifespan. If you restyle daily with hot tools, human hair may serve you better; for occasional restyling and easy upkeep, heat-defiant wins.</p><p><strong>Care tips.</strong> Use a synthetic-safe heat protectant, low heat only, and a wig-safe wash. Let it cool completely before it sets. Want a demo? Book a free consultation.</p></div></div>
+        
+        <div class="block"><div class="blabel">Internal Links</div><div class="links"><div class="linkrow"><span class="anchor">standard synthetic wigs</span><span class="arrow">→</span><span class="target">/collections/synthetic-wigs</span><span class="node">Fiber</span></div><div class="linkrow"><span class="anchor">human hair wigs</span><span class="arrow">→</span><span class="target">/collections/human-hair-wigs</span><span class="node">Fiber</span></div><div class="linkrow"><span class="anchor">curly & wavy styles</span><span class="arrow">→</span><span class="target">/collections/wigs-curly</span><span class="node">Style</span></div><div class="linkrow"><span class="anchor">what not to do with a synthetic wig</span><span class="arrow">→</span><span class="target">/blogs/wig-care-and-styling/what-should-you-not-do-with-a-synthetic-wig</span><span class="node">Blog · care</span></div></div></div>
+        <div class="block"><div class="blabel">FAQ, 5 Q&amp;As · add FAQPage schema</div><div class="faq"><div class="faq-q">Are heat defiant wigs the same as heat resistant wigs?</div><div class="faq-a">Yes, heat defiant, heat friendly, heat resistant, heat proof, and heat tolerant all describe the same thing: synthetic fiber engineered to withstand low-to-moderate heat so you can style it with hot tools.</div><div class="faq-q">Can you use a curling iron on a heat defiant wig?</div><div class="faq-a">Yes, that's the point of heat-friendly fiber. Use low heat (around 250 to 280°F), test a small section first, and never exceed the manufacturer's temperature limit to protect the fiber.</div><div class="faq-q">Do I need a heat protectant for a synthetic wig?</div><div class="faq-a">Yes, use a heat protectant made specifically for synthetic hair before styling a heat-defiant wig. It shields the fiber and helps the style last.</div><div class="faq-q">Is a heat defiant wig as good as human hair?</div><div class="faq-a">It's a middle ground, far more affordable and lower-maintenance than human hair, with styling flexibility standard synthetic can't offer. Human hair still handles higher heat and coloring better and lasts longer.</div><div class="faq-q">Will a heat defiant wig lose its style after washing?</div><div class="faq-a">It returns to its original styled state after washing. Any heat-styling you added will relax, so you simply re-style it once it's dry.</div></div></div>
+      </div>
+    </div>
+    <div class="col" id="c17">
+      <div class="col-head">
+        <div class="col-head-l">
+          <div class="col-num">17</div>
+          <div class="col-name">Raquel Welch Wigs & Toppers</div>
+          <div class="col-url">/collections/raquel-welch-wigs-toppers</div>
+        </div>
+        <span class="tag blend">Blended, inclusive</span>
+      </div>
+      <div class="col-metrics">
+      <div class="metric"><b>2,150</b><span>Impr 28d</span></div>
+      <div class="metric"><b>14.1</b><span>Position</span></div>
+      <div class="metric"><b>0.79%</b><span>CTR</span></div>
+      <div class="metric"><b class="up">+5</b><span>Δ Clicks</span></div></div>
+      <div class="signal"><b>GSC / Semrush signal:</b> Low. Low ranking: stuck at pos 14. Top ranking term: "raquel welch wigs" (SV 12,100).</div>
+      <div class="col-body">
+        <div class="kwstrip">
+          <div class="kwstrip-label">Target ranking keywords infused <span>(Semrush · US)</span></div>
+          <div class="chips"><span class="chip"><b>raquel welch wigs</b><i>SV 12100 · p17</i></span><span class="chip"><b>raquel welch toppers</b><i>SV 210 · p17</i></span><span class="chip"><b>wigs by raquel welch</b><i>SV 170 · p15</i></span><span class="chip"><b>raquel welch hair topper</b><i>SV 140 · p14</i></span><span class="chip"><b>raquel welch bob wigs</b><i>SV 140 · p17</i></span><span class="chip"><b>raquel welch lace wigs</b><i>SV 140 · p19</i></span><span class="chip"><b>raquel welch wigs for women</b><i>SV 140 · p17</i></span></div>
+        </div>
+        <div class="block"><div class="blabel">Above the Grid</div><div class="copy prose"><p>Few names in wigs carry the glamour of Raquel Welch. Born from the icon's own love of reinvention, Raquel Welch wigs are famous for effortlessly chic styles, rich multi-dimensional colors, and premium caps that feel as good as they look. It's a brand that lets you step out with polish and quiet confidence.</p><p>At Wig Studio 1 you'll find Raquel Welch wigs and toppers across signature synthetic, heat-friendly, human hair, and lace front lines, from short and sophisticated cuts to flattering bobs. Whether you're adding volume with a Raquel Welch hair topper or refreshing your whole look, our team can match your color and cap, backed by 45-day returns.</p></div></div>
+        <div class="block"><div class="blabel">Below the Grid, Buyer's Guide</div><div class="copy prose"><p><strong>What the brand is loved for.</strong> Raquel Welch is synonymous with sophisticated, wearable glamour and beautifully engineered caps, many with Memory Cap and mono-top constructions for a natural part and reliable comfort. The color palettes are famously flattering.</p><p><strong>Wig or topper?</strong> The full wigs suit anyone wanting a complete style refresh or coverage; the Raquel Welch toppers are ideal for adding volume to thinning at the part or crown while keeping your own hair on show.</p><p><strong>Finding your match.</strong> With so many shades, choosing color online can be tricky. Send our team a natural-light photo and we'll recommend the closest Raquel Welch shade, and help you compare cap constructions if you're deciding between styles.</p></div></div>
+        
+        <div class="block"><div class="blabel">Internal Links</div><div class="links"><div class="linkrow"><span class="anchor">short-length toppers</span><span class="arrow">→</span><span class="target">/collections/toppers-short-length</span><span class="node">Topper stage</span></div><div class="linkrow"><span class="anchor">heat-defiant styles</span><span class="arrow">→</span><span class="target">/collections/heat-defiant-wigs</span><span class="node">Fiber (HF)</span></div><div class="linkrow"><span class="anchor">lace front wigs</span><span class="arrow">→</span><span class="target">/collections/lace-front-wigs</span><span class="node">Cap construction</span></div><div class="linkrow"><span class="anchor">how to choose your wig color online</span><span class="arrow">→</span><span class="target">/blogs/wig-and-hair-topper-education/how-to-choose-the-right-wig-color-online</span><span class="node">Blog · education</span></div></div></div>
+        <div class="block"><div class="blabel">FAQ, 5 Q&amp;As · add FAQPage schema</div><div class="faq"><div class="faq-q">Does Wig Studio 1 carry Raquel Welch toppers as well as wigs?</div><div class="faq-a">Yes, we stock both Raquel Welch wigs and Raquel Welch hair toppers. The toppers add volume to thinning at the part or crown, while the wigs offer full coverage and a complete restyle.</div><div class="faq-q">What makes Raquel Welch wigs special?</div><div class="faq-a">The brand is known for sophisticated, wearable styles, dimensional flattering colors, and premium cap engineering, including mono tops for a natural part and comfortable, secure fits.</div><div class="faq-q">Are Raquel Welch wigs available in lace front?</div><div class="faq-a">Yes, several Raquel Welch styles feature a lace front for a natural-looking hairline. Check each product page for the specific cap construction.</div><div class="faq-q">Are Raquel Welch wigs heat-friendly?</div><div class="faq-a">Some lines use heat-defiant fiber that can be curled or straightened on low heat, while others are standard synthetic or human hair. Check each product page for the fiber type before styling.</div><div class="faq-q">How do I choose a Raquel Welch color?</div><div class="faq-a">Because shades are dimensional and read differently on screen, send our team a photo of your hair in natural light and we'll recommend the closest match on a free consultation.</div></div></div>
+      </div>
+    </div>
+    <div class="col" id="c18">
+      <div class="col-head">
+        <div class="col-head-l">
+          <div class="col-num">18</div>
+          <div class="col-name">Synthetic Wigs</div>
+          <div class="col-url">/collections/synthetic-wigs</div>
+        </div>
+        <span class="tag blend">Blended, inclusive</span>
+      </div>
+      <div class="col-metrics">
+      <div class="metric"><b>2,047</b><span>Impr 28d</span></div>
+      <div class="metric"><b>20.4</b><span>Position</span></div>
+      <div class="metric"><b>0.39%</b><span>CTR</span></div>
+      <div class="metric"><b class="up">+3</b><span>Δ Clicks</span></div></div>
+      <div class="signal"><b>GSC / Semrush signal:</b> Low. Low ranking: stuck at pos 20, weak CTR. Top ranking term: "synthetic wigs" (SV 6,600).</div>
+      <div class="col-body">
+        <div class="kwstrip">
+          <div class="kwstrip-label">Target ranking keywords infused <span>(Semrush · US)</span></div>
+          <div class="chips"><span class="chip"><b>synthetic wigs</b><i>SV 6600 · p5</i></span><span class="chip"><b>synthetic wiglets</b><i>SV 1300 · p14</i></span><span class="chip"><b>high quality synthetic wigs</b><i>SV 880 · p15</i></span><span class="chip"><b>synthetic hair wigs</b><i>SV 880 · p28</i></span><span class="chip"><b>synthetic wigs for women</b><i>SV 720 · p16</i></span><span class="chip"><b>synthetic ladies wigs</b><i>SV 720 · p29</i></span><span class="chip"><b>synthetic lace wigs</b><i>SV 590 · p19</i></span></div>
+        </div>
+        <div class="block"><div class="blabel">Above the Grid</div><div class="copy prose"><p>Synthetic wigs are the easiest, most affordable way to look and feel your best every day. Each one arrives pre-styled and ready to wear, the cut, color, and movement are built into the fiber, so it holds its shape through rain, humidity, and washing with virtually no effort. Wake up, pop it on, and go.</p><p>Our collection spans high quality synthetic wigs across 20+ brands in every length, cut, and shade, including heat-friendly options and synthetic lace fronts you can style. These synthetic wigs for women are a favorite for first-time wearers, busy schedules, and anyone building a rotation of looks. Not sure which cap or style suits you? Our team is a free consultation away, with 45-day returns on every order.</p></div></div>
+        <div class="block"><div class="blabel">Below the Grid, Buyer's Guide</div><div class="copy prose"><p><strong>Why choose synthetic.</strong> Convenience and value. The style is permanent, so it survives weather and washing and springs back on its own, no daily styling, no salon visits. Modern synthetic fibers look remarkably natural, and the lower price makes it easy to own several looks. We also carry synthetic wiglets for added volume.</p><p><strong>Standard vs. heat-friendly.</strong> Standard synthetic can't take heat tools, keep it away from ovens, grills, and curling irons. Heat-friendly (heat-defiant) synthetic lets you curl and straighten on low heat, for more flexibility at a slightly higher price.</p><p><strong>Making it last.</strong> Wash every 6 to 8 wears with wig-safe products, avoid friction against collars (which causes frizz), and store on a stand. Treated well, a high quality synthetic wig keeps its just-styled look for months.</p></div></div>
+        
+        <div class="block"><div class="blabel">Internal Links</div><div class="links"><div class="linkrow"><span class="anchor">heat-friendly synthetic wigs</span><span class="arrow">→</span><span class="target">/collections/heat-defiant-wigs</span><span class="node">Fiber (HF)</span></div><div class="linkrow"><span class="anchor">human hair wigs compared</span><span class="arrow">→</span><span class="target">/collections/human-hair-wigs</span><span class="node">Fiber</span></div><div class="linkrow"><span class="anchor">lace front styles</span><span class="arrow">→</span><span class="target">/collections/lace-front-wigs</span><span class="node">Cap construction</span></div><div class="linkrow"><span class="anchor">synthetic vs. human hair fibers</span><span class="arrow">→</span><span class="target">/blogs/faqs-wigs-and-hair-toppers/the-best-wig-fibers-for-a-natural-look-synthetic-vs-human-hair</span><span class="node">Blog · FAQ</span></div></div></div>
+        <div class="block"><div class="blabel">FAQ, 5 Q&amp;As · add FAQPage schema</div><div class="faq"><div class="faq-q">Are your synthetic wigs high quality?</div><div class="faq-a">Yes, we carry high quality synthetic wigs from 20+ trusted brands, using modern fibers that look remarkably natural and hold their pre-set style for months with proper care.</div><div class="faq-q">Do synthetic wigs look natural?</div><div class="faq-a">Modern synthetic fibers look remarkably realistic, especially in styles with a lace front and monofilament top. The pre-set style also stays polished all day without effort.</div><div class="faq-q">Can I use heat tools on a synthetic wig?</div><div class="faq-a">Only on heat-friendly (heat-defiant) synthetic, and on low heat. Standard synthetic fiber is damaged by curling irons and blow-dryers, keep it away from all heat.</div><div class="faq-q">Do you carry synthetic wigs for women in every style?</div><div class="faq-a">Yes, our synthetic wigs for women span every length, cut, and color, from short pixies to long layers, plus synthetic lace fronts and wiglets for added volume.</div><div class="faq-q">How long does a synthetic wig last?</div><div class="faq-a">With proper care, washing every 6 to 8 wears and storing on a stand, a synthetic wig holds its styled look for several months of regular wear.</div></div></div>
+      </div>
+    </div>
+    <div class="col" id="c19">
+      <div class="col-head">
+        <div class="col-head-l">
+          <div class="col-num">19</div>
+          <div class="col-name">Capless / Wefted Wigs</div>
+          <div class="col-url">/collections/wigs-wefted-cap</div>
+        </div>
+        <span class="tag blend">Blended, inclusive</span>
+      </div>
+      <div class="col-metrics">
+      <div class="metric"><b>2,009</b><span>Impr 28d</span></div>
+      <div class="metric"><b>9.6</b><span>Position</span></div>
+      <div class="metric"><b>1.10%</b><span>CTR</span></div>
+      <div class="metric"><b class="dn">-7</b><span>Δ Clicks</span></div></div>
+      <div class="signal"><b>GSC / Semrush signal:</b> Declining. Declining: clicks -7 (pos 10). Top ranking term: "capless wig" (SV 390).</div>
+      <div class="col-body">
+        <div class="kwstrip">
+          <div class="kwstrip-label">Target ranking keywords infused <span>(Semrush · US)</span></div>
+          <div class="chips"><span class="chip"><b>capless wig</b><i>SV 390 · p1</i></span><span class="chip"><b>cap wigs</b><i>SV 390 · p10</i></span><span class="chip"><b>capless wigs</b><i>SV 260 · p3</i></span><span class="chip"><b>wig wefts</b><i>SV 210 · p10</i></span><span class="chip"><b>weft wigs</b><i>SV 110 · p1</i></span><span class="chip"><b>wefted wig</b><i>SV 110 · p1</i></span><span class="chip"><b>basic cap wig</b><i>SV 90 · p1</i></span></div>
+        </div>
+        <div class="block"><div class="blabel">Above the Grid</div><div class="copy prose"><p>A capless wig, also called a wefted, open, or basic cap, is the classic wig construction, and it's beloved for good reason. Rows of hair (wefts) are sewn onto an open base with spaces between them, so air flows freely to the scalp. The result is the lightest, coolest, most affordable wig you can wear, with built-in volume and bounce.</p><p>Our capless and wefted wigs span 20+ brands in every style and fiber. If you want comfort in warm weather, natural fullness at the crown, and a friendly price, this open-weft construction is the one to explore. Not sure how a capless wig compares to a mono or lace cap? Our team will walk you through it, free.</p></div></div>
+        <div class="block"><div class="blabel">Below the Grid, Buyer's Guide</div><div class="copy prose"><p><strong>The advantages.</strong> Capless wigs are the most breathable and lightweight option, ideal for hot climates and long days, and the most budget-friendly. The open wefting also lifts the hair at the crown, giving natural volume that fuller caps sometimes flatten.</p><p><strong>What to know.</strong> Because the base is open, a wefted wig doesn't show a natural-looking scalp or part the way a monofilament top does, so the crown is usually teased or permateased for coverage. If seeing a realistic part matters, or your scalp is sensitive, a mono top or lace front may suit you better.</p><p><strong>Best for.</strong> Wearers who prioritize comfort, coolness, volume, and value over a visible scalp. Deciding between cap types? A free consultation makes it clear.</p></div></div>
+        
+        <div class="block"><div class="blabel">Internal Links</div><div class="links"><div class="linkrow"><span class="anchor">monofilament wigs for a natural part</span><span class="arrow">→</span><span class="target">/collections/monofilament-wigs</span><span class="node">Cap construction</span></div><div class="linkrow"><span class="anchor">lace front wigs</span><span class="arrow">→</span><span class="target">/collections/lace-front-wigs</span><span class="node">Cap construction</span></div><div class="linkrow"><span class="anchor">wigs for sensitive scalps</span><span class="arrow">→</span><span class="target">/collections/best-wigs-for-thinning-hair</span><span class="node">Medical</span></div><div class="linkrow"><span class="anchor">lace front vs monofilament caps</span><span class="arrow">→</span><span class="target">/blogs/faqs-wigs-and-hair-toppers/lace-front-vs-monofilament-wigs-what-s-the-difference</span><span class="node">Blog · FAQ</span></div></div></div>
+        <div class="block"><div class="blabel">FAQ, 5 Q&amp;As · add FAQPage schema</div><div class="faq"><div class="faq-q">What is a capless wig?</div><div class="faq-a">A capless wig, also called a wefted, open, or basic cap, has rows of hair (wefts) sewn onto an open base with gaps between them. This makes it the lightest, coolest, and most affordable wig type, with built-in volume.</div><div class="faq-q">Is a capless wig the same as a wefted wig?</div><div class="faq-a">Yes, "capless," "wefted," "open cap," and "basic cap" all describe the same open-weft construction. The open base is what makes these wigs so breathable and lightweight.</div><div class="faq-q">Are capless wigs comfortable in hot weather?</div><div class="faq-a">Very, the open base lets air flow freely to the scalp, making capless and wefted wigs the most breathable option and a favorite for warm climates and long days.</div><div class="faq-q">Do you have capless wigs in human hair?</div><div class="faq-a">Yes, we carry capless (wefted) wigs in both synthetic and human hair. The open-weft cap keeps either fiber lightweight and breathable.</div><div class="faq-q">Does a capless wig look natural at the part?</div><div class="faq-a">The crown is usually teased or permateased for coverage rather than showing scalp. For a realistic visible part, a monofilament top is the better choice.</div></div></div>
+      </div>
+    </div>
+    <div class="col" id="c20">
+      <div class="col-head">
+        <div class="col-head-l">
+          <div class="col-num">20</div>
+          <div class="col-name">Lace Front Monofilament Part Wigs</div>
+          <div class="col-url">/collections/lace-front-monofilament-part-wigs</div>
+        </div>
+        <span class="tag blend">Blended, inclusive</span>
+      </div>
+      <div class="col-metrics">
+      <div class="metric"><b>1,644</b><span>Impr 28d</span></div>
+      <div class="metric"><b>13.6</b><span>Position</span></div>
+      <div class="metric"><b>0.36%</b><span>CTR</span></div>
+      <div class="metric"><b class="">0</b><span>Δ Clicks</span></div></div>
+      <div class="signal"><b>GSC / Semrush signal:</b> Low. Low ranking: stuck at pos 14, weak CTR. Top ranking term: "french lace front wigs" (SV 390).</div>
+      <div class="col-body">
+        <div class="kwstrip">
+          <div class="kwstrip-label">Target ranking keywords infused <span>(Semrush · US)</span></div>
+          <div class="chips"><span class="chip"><b>french lace front wigs</b><i>SV 390 · p30</i></span><span class="chip"><b>human hair wigs with lace front</b><i>SV 320 · p33</i></span><span class="chip"><b>lace front side part</b><i>SV 260 · p32</i></span><span class="chip"><b>womens lace wigs</b><i>SV 260 · p30</i></span><span class="chip"><b>lace frontal hair pieces</b><i>SV 140 · p19</i></span><span class="chip"><b>l part wig</b><i>SV 140 · p9</i></span></div>
+        </div>
+        <div class="block"><div class="blabel">Above the Grid</div><div class="copy prose"><p>This collection brings together the two features that make a wig look most like your own hair: a lace front for an undetectable hairline and a monofilament part where each strand is hand-tied so the scalp shows through naturally. Put them together and you can wear the hair off your face with a realistic side part or center part that looks like it grows from your head.</p><p>Our lace front monofilament part wigs span synthetic, heat-friendly, and human hair wigs with lace front construction, in every length and color. It's the most natural-looking combination we offer, and a favorite for wearers who want realism at both the hairline and the part. Our team can help you choose and match color, with 45-day returns on every order.</p></div></div>
+        <div class="block"><div class="blabel">Below the Grid, Buyer's Guide</div><div class="copy prose"><p><strong>What the monofilament part adds.</strong> A plain lace front gives a natural hairline, but the crown can look dense. A monofilament part is hand-knotted so the base mimics your scalp at the parting, letting you part the hair and see skin, not wefting. It's what sells the illusion up close.</p><p><strong>Who it's for.</strong> Anyone who parts their hair visibly and wants that parting to look real, and anyone with a sensitive scalp, since hand-tied mono is soft and breathable against the skin. The lace front side part styles are especially flattering and versatile.</p><p><strong>Fiber choice.</strong> Human hair wigs with lace front and mono part give the ultimate realism and styling freedom; heat-friendly and standard synthetic versions offer the same natural look with easier upkeep. Not sure which suits you? Book a free consultation.</p></div></div>
+        
+        <div class="block"><div class="blabel">Internal Links</div><div class="links"><div class="linkrow"><span class="anchor">all lace front wigs</span><span class="arrow">→</span><span class="target">/collections/lace-front-wigs</span><span class="node">Cap construction</span></div><div class="linkrow"><span class="anchor">monofilament wigs</span><span class="arrow">→</span><span class="target">/collections/monofilament-wigs</span><span class="node">Cap construction</span></div><div class="linkrow"><span class="anchor">human hair wigs</span><span class="arrow">→</span><span class="target">/collections/human-hair-wigs</span><span class="node">Fiber</span></div><div class="linkrow"><span class="anchor">lace front vs monofilament caps</span><span class="arrow">→</span><span class="target">/blogs/faqs-wigs-and-hair-toppers/lace-front-vs-monofilament-wigs-what-s-the-difference</span><span class="node">Blog · FAQ</span></div></div></div>
+        <div class="block"><div class="blabel">FAQ, 5 Q&amp;As · add FAQPage schema</div><div class="faq"><div class="faq-q">What is a lace front monofilament part wig?</div><div class="faq-a">It combines a lace front (for a natural, undetectable hairline) with a monofilament part (hand-tied so the scalp shows through at the parting). Together they create the most realistic look at both the hairline and the part.</div><div class="faq-q">How is this different from a regular lace front?</div><div class="faq-a">A regular lace front only makes the hairline look natural; adding a monofilament part also makes the parting look like real scalp, so the crown doesn't appear dense or wefted up close.</div><div class="faq-q">Is a monofilament part good for sensitive scalps?</div><div class="faq-a">Yes, the monofilament section is hand-knotted and breathable, sitting softly against the skin, which many wearers with sensitive scalps find comfortable for all-day wear.</div><div class="faq-q">Do you carry these in human hair?</div><div class="faq-a">Yes, we offer human hair wigs with lace front and monofilament part for maximum realism and styling freedom, as well as synthetic and heat-friendly versions for easier care.</div><div class="faq-q">Can I part these wigs different ways?</div><div class="faq-a">The monofilament part allows natural-looking parting within its area, and many styles offer a versatile side or center part. For all-over parting freedom, look for a full monofilament top.</div></div></div>
+      </div>
+    </div>
+    <div class="col" id="c21">
+      <div class="col-head">
+        <div class="col-head-l">
+          <div class="col-num">21</div>
+          <div class="col-name">Henry Margu Wigs & Toppers</div>
+          <div class="col-url">/collections/henry-margu-wigs-and-toppers</div>
+        </div>
+        <span class="tag blend">Blended, inclusive</span>
+      </div>
+      <div class="col-metrics">
+      <div class="metric"><b>1,523</b><span>Impr 28d</span></div>
+      <div class="metric"><b>9.7</b><span>Position</span></div>
+      <div class="metric"><b>0.72%</b><span>CTR</span></div>
+      <div class="metric"><b class="dn">-2</b><span>Δ Clicks</span></div></div>
+      <div class="signal"><b>GSC / Semrush signal:</b> Declining. Declining: impressions -304 (pos 10). Top ranking term: "henry margu wigs" (SV 1,300).</div>
+      <div class="col-body">
+        <div class="kwstrip">
+          <div class="kwstrip-label">Target ranking keywords infused <span>(Semrush · US)</span></div>
+          <div class="chips"><span class="chip"><b>henry margu wigs</b><i>SV 1300 · p14</i></span><span class="chip"><b>wigs henry margu</b><i>SV 320 · p19</i></span><span class="chip"><b>henry margu</b><i>SV 260 · p18</i></span><span class="chip"><b>henry margu bamboo cap</b><i>SV 170 · p25</i></span><span class="chip"><b>wigs by henry margu</b><i>SV 110 · p10</i></span></div>
+        </div>
+        <div class="block"><div class="blabel">Above the Grid</div><div class="copy prose"><p>Henry Margu has built its reputation on comfortable, natural-looking wigs and toppers at a genuinely accessible price. Henry Margu wigs are especially loved for the brand's signature Bamboo cap, a soft, breathable lining that feels gentle against the scalp, along with a wide, wearable range of cuts and dimensional colors.</p><p>Here you'll find the Henry Margu collection at Wig Studio 1 in synthetic and heat-friendly fibers, spanning full wigs and coordinating toppers for lighter coverage. Whether it's your first wig or a reliable everyday piece, our team can help you match color and cap, with 45-day returns on every order.</p></div></div>
+        <div class="block"><div class="blabel">Below the Grid, Buyer's Guide</div><div class="copy prose"><p><strong>What Henry Margu is known for.</strong> Comfort and value. The Bamboo cap lining is the standout, cool, soft, and kind to sensitive scalps, and the styles are designed to look natural and be easy to wear straight from the box.</p><p><strong>Wig or topper?</strong> A full Henry Margu wig gives complete coverage, while a Henry Margu topper clips in to add volume where your own hair is thinning at the part or crown, letting your natural hair stay on show.</p><p><strong>Color and cap.</strong> Many styles come in monofilament and lace-front options for a natural part and hairline. Henry Margu's rooted shades read differently in person than on screen, so send us a natural-light photo and we'll match you before you buy.</p></div></div>
+        
+        <div class="block"><div class="blabel">Internal Links</div><div class="links"><div class="linkrow"><span class="anchor">Henry Margu open box & sale</span><span class="arrow">→</span><span class="target">/collections/henry-margu-open-box</span><span class="node">Cross-cut · Outlet</span></div><div class="linkrow"><span class="anchor">short hair toppers</span><span class="arrow">→</span><span class="target">/collections/toppers-short-length</span><span class="node">Topper stage</span></div><div class="linkrow"><span class="anchor">synthetic wigs</span><span class="arrow">→</span><span class="target">/collections/synthetic-wigs</span><span class="node">Fiber</span></div><div class="linkrow"><span class="anchor">how to choose your wig color online</span><span class="arrow">→</span><span class="target">/blogs/wig-and-hair-topper-education/how-to-choose-the-right-wig-color-online</span><span class="node">Blog · education</span></div></div></div>
+        <div class="block"><div class="blabel">FAQ, 5 Q&amp;As · add FAQPage schema</div><div class="faq"><div class="faq-q">What is Henry Margu known for?</div><div class="faq-a">Henry Margu is known for comfortable, natural-looking wigs and toppers at accessible prices, especially its signature Bamboo cap lining, which is soft and breathable against the scalp.</div><div class="faq-q">What is the Henry Margu Bamboo cap?</div><div class="faq-a">The Bamboo cap is Henry Margu's signature cap lining, made to feel soft, cool, and gentle against the scalp, which many wearers with sensitive scalps find especially comfortable.</div><div class="faq-q">Do you carry Henry Margu toppers?</div><div class="faq-a">Yes, we stock both Henry Margu wigs and toppers. The toppers clip in to add volume to thinning at the part or crown while your own hair stays visible.</div><div class="faq-q">Are Henry Margu wigs good value?</div><div class="faq-a">Yes, the brand is well regarded for delivering comfortable caps and natural-looking styles at accessible prices, making it a popular choice for first-time and everyday wearers.</div><div class="faq-q">Are Henry Margu wigs heat-friendly?</div><div class="faq-a">Some Henry Margu styles use heat-friendly fiber that can be styled on low heat, while others are standard synthetic. Check each product page for the fiber type before applying heat.</div></div></div>
+      </div>
+    </div><div class="band"><div class="band-title"><span class="p">P3</span>Defend & Reinforce</div><div class="band-sub">Declining brand and niche pages, most already near page 1</div></div>
+    <div class="col" id="c22">
+      <div class="col-head">
+        <div class="col-head-l">
+          <div class="col-num">22</div>
+          <div class="col-name">Large Cap Wigs</div>
+          <div class="col-url">/collections/large-cap-wigs</div>
+        </div>
+        <span class="tag blend">Blended, inclusive</span>
+      </div>
+      <div class="col-metrics">
+      <div class="metric"><b>1,481</b><span>Impr 28d</span></div>
+      <div class="metric"><b>14.4</b><span>Position</span></div>
+      <div class="metric"><b>1.28%</b><span>CTR</span></div>
+      <div class="metric"><b class="dn">-7</b><span>Δ Clicks</span></div></div>
+      <div class="signal"><b>GSC / Semrush signal:</b> Declining. Declining: clicks -7 (pos 14). Top ranking term: "cap wig" (SV 2,900).</div>
+      <div class="col-body">
+        <div class="kwstrip">
+          <div class="kwstrip-label">Target ranking keywords infused <span>(Semrush · US)</span></div>
+          <div class="chips"><span class="chip"><b>large cap wigs</b><i>SV 590 · p21</i></span><span class="chip"><b>wigs for large heads</b><i>SV 480 · p13</i></span><span class="chip"><b>big hair wigs</b><i>SV 170 · p31</i></span><span class="chip"><b>big head friendly wigs</b><i>SV 140 · p28</i></span><span class="chip"><b>large cap size</b><i>SV 110 · p39</i></span><span class="chip"><b>wig cap for thick hair</b><i>SV 110 · p44</i></span></div>
+        </div>
+        <div class="block"><div class="blabel">Above the Grid</div><div class="copy prose"><p>For the largest head sizes, and for anyone with thick hair to tuck away, this collection is built to fit. Our large cap wigs use the roomiest circumference we carry, with stretch wefting and adjustable construction so wigs for large heads sit securely and comfortably all day, no pinching, no riding up, no pressure headaches.</p><p>You'll find big-head-friendly styles across synthetic, heat-friendly, and human hair, in the same flattering cuts and colors as our standard range. If average and standard caps have always felt too snug, start here, and our team can help you measure and choose, backed by our 45-day return promise.</p></div></div>
+        <div class="block"><div class="blabel">Below the Grid, Buyer's Guide</div><div class="copy prose"><p><strong>Who needs a large cap.</strong> Measure your head's circumference around the hairline, above the ears, and around the nape. A total above roughly 22.5 to 23 inches calls for a large cap wig. Thick natural hair underneath also takes up room, so a larger cap gives it somewhere to go.</p><p><strong>What to look for.</strong> Adjustable straps or hooks at the nape, an open or wefted cap for breathability, and stretch panels all help a large cap fit securely and stay cool through a long day.</p><p><strong>Between sizes?</strong> If you're near the top of the average range, size up, a slightly roomy cap is far more comfortable than a tight one. A free consultation and a quick measurement will confirm your size, and you can compare our petite and average-to-large ranges.</p></div></div>
+        
+        <div class="block"><div class="blabel">Internal Links</div><div class="links"><div class="linkrow"><span class="anchor">average to large cap wigs</span><span class="arrow">→</span><span class="target">/collections/wigs-average-large-cap-size</span><span class="node">Cap size</span></div><div class="linkrow"><span class="anchor">petite cap wigs</span><span class="arrow">→</span><span class="target">/collections/petite-wigs</span><span class="node">Cap size</span></div><div class="linkrow"><span class="anchor">breathable wefted caps</span><span class="arrow">→</span><span class="target">/collections/wigs-wefted-cap</span><span class="node">Cap construction</span></div><div class="linkrow"><span class="anchor">the four-finger rule for wig fit</span><span class="arrow">→</span><span class="target">/blogs/wig-and-hair-topper-education/what-is-the-four-finger-rule-for-wigs-a-simple-guide-for-beginners</span><span class="node">Blog · fit</span></div></div></div>
+        <div class="block"><div class="blabel">FAQ, 5 Q&amp;As · add FAQPage schema</div><div class="faq"><div class="faq-q">What is a large cap wig?</div><div class="faq-a">A large cap wig uses the roomiest cap circumference (typically for heads above about 22.5 to 23 inches) with stretch and adjustable construction, so it fits larger heads securely and comfortably.</div><div class="faq-q">Do you have wigs for large heads?</div><div class="faq-a">Yes, this collection is dedicated to large and big-head-friendly wigs, built with extra circumference and adjustable features so they don't pinch or ride up.</div><div class="faq-q">Are large cap wigs good for thick hair?</div><div class="faq-a">Yes, the roomier cap gives thick natural hair somewhere to sit underneath, which prevents the tight, bulky fit a standard cap can cause.</div><div class="faq-q">How do I measure for a large cap wig?</div><div class="faq-a">Use a soft tape around your head where the wig sits: across the front hairline, above the ears, and around the nape. Above roughly 22.5 to 23 inches usually needs a large cap.</div><div class="faq-q">Are large cap wigs adjustable?</div><div class="faq-a">Most have adjustable straps or hooks at the nape and stretch panels, letting you fine-tune the fit for all-day comfort.</div></div></div>
+      </div>
+    </div>
+    <div class="col" id="c23">
+      <div class="col-head">
+        <div class="col-head-l">
+          <div class="col-num">23</div>
+          <div class="col-name">PUSH Heat-Friendly Wigs & Toppers</div>
+          <div class="col-url">/collections/push-wigs-and-toppers-heat-friendly-synthetic-collection</div>
+        </div>
+        <span class="tag fash">Fashion / style</span>
+      </div>
+      <div class="col-metrics">
+      <div class="metric"><b>1,280</b><span>Impr 28d</span></div>
+      <div class="metric"><b>7.4</b><span>Position</span></div>
+      <div class="metric"><b>0.00%</b><span>CTR</span></div>
+      <div class="metric"><b class="dn">-4</b><span>Δ Clicks</span></div></div>
+      <div class="signal"><b>GSC / Semrush signal:</b> Declining. Declining: clicks -4 (pos 7).</div>
+      <div class="col-body">
+        <div class="kwstrip">
+          <div class="kwstrip-label">Target ranking keywords infused <span>(Semrush · US)</span></div>
+          <div class="chips"><span class="chip"><b>heat friendly synthetic wigs</b><i>SV 720 · p14</i></span><span class="chip"><b>push wigs</b><i>SV 50 · p1</i></span></div>
+        </div>
+        <div class="block"><div class="blabel">Above the Grid</div><div class="copy prose"><p>PUSH is the fresh, fashion-forward name in this lineup, and this collection focuses on its heat-friendly synthetic wigs and toppers. Heat-friendly fiber means you get the easy, hold-its-shape convenience and affordability of synthetic, plus the freedom to curl, straighten, and reshape your look with low heat, so a PUSH style can move with your mood.</p><p>You'll find modern, on-trend PUSH cuts and colors in both full wigs and volume-adding toppers. It's a great pick if you love versatility but want a wig that's forgiving to live with. New to heat styling on a synthetic wig? Our team will show you how on a free consultation, with 45-day returns on every order.</p></div></div>
+        <div class="block"><div class="blabel">Below the Grid, Buyer's Guide</div><div class="copy prose"><p><strong>Why heat-friendly.</strong> Standard synthetic can't take hot tools; heat-friendly synthetic tolerates low-to-moderate heat, so you can adjust the wave or smooth the ends. Start low (around 250 to 280°F), test a small section, and use a heat protectant made for synthetic hair.</p><p><strong>Wig or topper.</strong> A full PUSH wig gives a complete look; a PUSH topper clips in to add volume where your own hair is thinning at the part or crown while keeping your natural hair on show.</p><p><strong>Living with it.</strong> After washing, the style relaxes back to its set shape, so you simply re-style if you'd added heat. Store on a stand and wash with wig-safe products to keep the fiber looking fresh.</p></div></div>
+        <div class="note">Per-URL Semrush data is thin for this page (very low impressions, CTR near zero). Copy targets the PUSH brand and the heat-friendly-synthetic category; consider whether this overlaps enough with the main PUSH page to consolidate.</div>
+        <div class="block"><div class="blabel">Internal Links</div><div class="links"><div class="linkrow"><span class="anchor">all heat defiant wigs</span><span class="arrow">→</span><span class="target">/collections/heat-defiant-wigs</span><span class="node">Fiber (HF)</span></div><div class="linkrow"><span class="anchor">PUSH wigs</span><span class="arrow">→</span><span class="target">/collections/push-hair</span><span class="node">Brand</span></div><div class="linkrow"><span class="anchor">PUSH open box & sale</span><span class="arrow">→</span><span class="target">/collections/push-open-box</span><span class="node">Cross-cut · Outlet</span></div><div class="linkrow"><span class="anchor">new arrivals</span><span class="arrow">→</span><span class="target">/collections/new-arrivals</span><span class="node">Cross-cut</span></div></div></div>
+        <div class="block"><div class="blabel">FAQ, 5 Q&amp;As · add FAQPage schema</div><div class="faq"><div class="faq-q">Are PUSH wigs heat-friendly?</div><div class="faq-a">This PUSH collection features heat-friendly synthetic styles, which can be curled or straightened on low heat, unlike standard synthetic. Check each product page to confirm the fiber.</div><div class="faq-q">Can I use a curling iron on a PUSH heat-friendly wig?</div><div class="faq-a">Yes, use low heat (around 250 to 280°F), test a small section first, and apply a heat protectant made for synthetic hair to protect the fiber.</div><div class="faq-q">Does PUSH make toppers as well as wigs?</div><div class="faq-a">Yes, this collection includes PUSH toppers that clip in to add volume to thinning at the part or crown, alongside full wigs.</div><div class="faq-q">Will a PUSH heat-friendly wig keep its style after washing?</div><div class="faq-a">It returns to its set style after washing, so any heat styling you added will relax and you simply re-style it once dry.</div><div class="faq-q">Is PUSH a good brand for a modern look?</div><div class="faq-a">Yes, PUSH is known for fresh, fashion-forward cuts and colors, making it a popular choice for wearers who want an on-trend, versatile style.</div></div></div>
+      </div>
+    </div>
+    <div class="col" id="c24">
+      <div class="col-head">
+        <div class="col-head-l">
+          <div class="col-num">24</div>
+          <div class="col-name">Rene of Paris Wigs</div>
+          <div class="col-url">/collections/rene-of-paris-collection</div>
+        </div>
+        <span class="tag blend">Blended, inclusive</span>
+      </div>
+      <div class="col-metrics">
+      <div class="metric"><b>1,067</b><span>Impr 28d</span></div>
+      <div class="metric"><b>14.2</b><span>Position</span></div>
+      <div class="metric"><b>0.47%</b><span>CTR</span></div>
+      <div class="metric"><b class="dn">-7</b><span>Δ Clicks</span></div></div>
+      <div class="signal"><b>GSC / Semrush signal:</b> Declining. Declining: clicks -7, impressions -309 (pos 14). Top ranking term: "rene of paris wigs" (SV 1,900).</div>
+      <div class="col-body">
+        <div class="kwstrip">
+          <div class="kwstrip-label">Target ranking keywords infused <span>(Semrush · US)</span></div>
+          <div class="chips"><span class="chip"><b>rene of paris wigs</b><i>SV 1900 · p16</i></span><span class="chip"><b>rene of paris wig</b><i>SV 590 · p13</i></span><span class="chip"><b>wigs rene of paris</b><i>SV 590 · p18</i></span><span class="chip"><b>rene of paris</b><i>SV 480 · p13</i></span><span class="chip"><b>wigs by rene of paris</b><i>SV 260 · p16</i></span><span class="chip"><b>rene of paris wigs on sale</b><i>SV 90 · p5</i></span></div>
+        </div>
+        <div class="block"><div class="blabel">Above the Grid</div><div class="copy prose"><p>Rene of Paris has a signature feel: light, easy, and effortlessly chic. Rene of Paris wigs are known for airy, comfortable caps and soft, natural-looking styles that wear beautifully every day without fuss, the kind of wig you forget you're wearing. Their flattering, understated colors read as wonderfully believable.</p><p>Discover the Rene of Paris collection at Wig Studio 1, spanning synthetic and heat-friendly lines in cuts from short and sporty to long and flowing. If comfort and low-maintenance polish are your priorities, this brand delivers, and you'll often find Rene of Paris styles on sale in our outlet. Our team is happy to help you match a shade or compare styles on a free consultation, with 45-day returns on every order.</p></div></div>
+        <div class="block"><div class="blabel">Below the Grid, Buyer's Guide</div><div class="copy prose"><p><strong>What Rene of Paris does best.</strong> Lightweight comfort and natural, wearable style. The caps are known for being airy and easy on the head, and the fibers and colors are designed to look understated and real rather than showy, a favorite for everyday confidence.</p><p><strong>Heat-friendly options.</strong> Many Rene of Paris styles use heat-defiant fiber, so you can adjust the wave or smooth the ends with low heat.</p><p><strong>Choosing your style.</strong> For fuss-free everyday wear, their short and mid-length cuts are ideal; for movement and softness, look to the longer layered styles. Between two colors? Send us a natural-light photo and we'll guide you to the closest match.</p></div></div>
+        
+        <div class="block"><div class="blabel">Internal Links</div><div class="links"><div class="linkrow"><span class="anchor">Rene of Paris open box & sale</span><span class="arrow">→</span><span class="target">/collections/rene-of-paris-open-box</span><span class="node">Cross-cut · Outlet</span></div><div class="linkrow"><span class="anchor">heat-defiant wigs</span><span class="arrow">→</span><span class="target">/collections/heat-defiant-wigs</span><span class="node">Fiber (HF)</span></div><div class="linkrow"><span class="anchor">bob & short styles</span><span class="arrow">→</span><span class="target">/collections/bob-wigs</span><span class="node">Style</span></div><div class="linkrow"><span class="anchor">lightweight caps for comfort</span><span class="arrow">→</span><span class="target">/collections/monofilament-wigs</span><span class="node">Cap construction</span></div></div></div>
+        <div class="block"><div class="blabel">FAQ, 5 Q&amp;As · add FAQPage schema</div><div class="faq"><div class="faq-q">What is Rene of Paris known for?</div><div class="faq-a">Rene of Paris is known for lightweight, airy caps and soft, natural-looking styles that are comfortable and low-maintenance for everyday wear, with flattering understated colors.</div><div class="faq-q">Do you have Rene of Paris wigs on sale?</div><div class="faq-a">Yes, selected Rene of Paris styles appear in our outlet and sale section at reduced prices. Availability rotates, so it's worth checking the outlet collection regularly.</div><div class="faq-q">Are Rene of Paris wigs heat-friendly?</div><div class="faq-a">Many styles use heat-defiant fiber that can be curled or straightened on low heat. Confirm the fiber type on each product page before applying any heat.</div><div class="faq-q">Are Rene of Paris wigs comfortable for all-day wear?</div><div class="faq-a">Yes, the brand is specifically known for airy, lightweight caps that are easy on the head, making them a popular choice for everyday, all-day comfort.</div><div class="faq-q">What styles does Rene of Paris offer?</div><div class="faq-a">The collection spans short and sporty cuts through to long, flowing layered styles, in synthetic and heat-friendly fibers, something for both low-maintenance and more expressive looks.</div></div></div>
+      </div>
+    </div>
+    <div class="col" id="c25">
+      <div class="col-head">
+        <div class="col-head-l">
+          <div class="col-num">25</div>
+          <div class="col-name">Tony of Beverly Wigs</div>
+          <div class="col-url">/collections/tony-of-beverly-collection</div>
+        </div>
+        <span class="tag blend">Blended, inclusive</span>
+      </div>
+      <div class="col-metrics">
+      <div class="metric"><b>1,036</b><span>Impr 28d</span></div>
+      <div class="metric"><b>8.3</b><span>Position</span></div>
+      <div class="metric"><b>0.87%</b><span>CTR</span></div>
+      <div class="metric"><b class="dn">-6</b><span>Δ Clicks</span></div></div>
+      <div class="signal"><b>GSC / Semrush signal:</b> Declining. Declining: clicks -6 (pos 8). Top ranking term: "tony of beverly wigs" (SV 590).</div>
+      <div class="col-body">
+        <div class="kwstrip">
+          <div class="kwstrip-label">Target ranking keywords infused <span>(Semrush · US)</span></div>
+          <div class="chips"><span class="chip"><b>tony of beverly wigs</b><i>SV 590 · p6</i></span><span class="chip"><b>tony beverly wigs</b><i>SV 210 · p8</i></span><span class="chip"><b>tony beverly</b><i>SV 140 · p9</i></span><span class="chip"><b>tony of beverly</b><i>SV 140 · p11</i></span><span class="chip"><b>tony of beverly wigs on sale</b><i>SV 40 · p2</i></span></div>
+        </div>
+        <div class="block"><div class="blabel">Above the Grid</div><div class="copy prose"><p>Tony of Beverly has a devoted following for good reason: beautifully natural styles, comfortable caps, and dependable quality that wears well day after day. Tony of Beverly wigs balance a polished, wearable look with genuine everyday comfort, in a range of cuts and flattering, dimensional colors.</p><p>Explore the Tony of Beverly collection at Wig Studio 1 in synthetic and heat-friendly fibers, and keep an eye out for Tony of Beverly styles on sale in our open-box section. Whether you're refreshing a favorite or trying the brand for the first time, our team can help you match color and cap, with 45-day returns on every order.</p></div></div>
+        <div class="block"><div class="blabel">Below the Grid, Buyer's Guide</div><div class="copy prose"><p><strong>What the brand is known for.</strong> Natural-looking, comfortable, quality wigs at a fair price. Many styles use monofilament and lace-front caps for a natural part and hairline, and the color work is soft and believable.</p><p><strong>Choosing your style.</strong> From short, easy-care cuts to longer layered looks, there's a Tony of Beverly style for both low-maintenance and more expressive tastes. Heat-friendly options let you adjust the shape if you like to restyle.</p><p><strong>Color confidence.</strong> Tony of Beverly's rooted shades can read differently in person than on screen. Send our team a natural-light photo and we'll recommend the closest match before you order.</p></div></div>
+        
+        <div class="block"><div class="blabel">Internal Links</div><div class="links"><div class="linkrow"><span class="anchor">Tony of Beverly open box & sale</span><span class="arrow">→</span><span class="target">/collections/tony-of-beverly-open-box</span><span class="node">Cross-cut · Outlet</span></div><div class="linkrow"><span class="anchor">synthetic wigs</span><span class="arrow">→</span><span class="target">/collections/synthetic-wigs</span><span class="node">Fiber</span></div><div class="linkrow"><span class="anchor">human hair wigs</span><span class="arrow">→</span><span class="target">/collections/human-hair-wigs</span><span class="node">Fiber</span></div><div class="linkrow"><span class="anchor">how to choose your wig color online</span><span class="arrow">→</span><span class="target">/blogs/wig-and-hair-topper-education/how-to-choose-the-right-wig-color-online</span><span class="node">Blog · education</span></div></div></div>
+        <div class="block"><div class="blabel">FAQ, 5 Q&amp;As · add FAQPage schema</div><div class="faq"><div class="faq-q">What is Tony of Beverly known for?</div><div class="faq-a">Tony of Beverly is known for natural-looking, comfortable, quality wigs at a fair price, often with monofilament and lace-front caps for a natural part and hairline.</div><div class="faq-q">Do you have Tony of Beverly wigs on sale?</div><div class="faq-a">Yes, selected Tony of Beverly styles appear in our open-box and sale section at reduced prices. Availability rotates, so it's worth checking regularly.</div><div class="faq-q">Are Tony of Beverly wigs comfortable?</div><div class="faq-a">Yes, the brand is known for comfortable caps, and many styles use breathable monofilament and lace-front construction for all-day wear.</div><div class="faq-q">Are Tony of Beverly wigs heat-friendly?</div><div class="faq-a">Some styles use heat-friendly fiber that can be styled on low heat, while others are standard synthetic. Check each product page for the fiber type.</div><div class="faq-q">How do I choose a Tony of Beverly color?</div><div class="faq-a">Because the rooted shades read differently on screen, send our team a photo of your hair in natural light and we'll recommend the closest match on a free consultation.</div></div></div>
+      </div>
+    </div>
+    <div class="col" id="c26">
+      <div class="col-head">
+        <div class="col-head-l">
+          <div class="col-num">26</div>
+          <div class="col-name">PUSH Wigs</div>
+          <div class="col-url">/collections/push-hair</div>
+        </div>
+        <span class="tag fash">Fashion / style</span>
+      </div>
+      <div class="col-metrics">
+      <div class="metric"><b>963</b><span>Impr 28d</span></div>
+      <div class="metric"><b>6.2</b><span>Position</span></div>
+      <div class="metric"><b>3.43%</b><span>CTR</span></div>
+      <div class="metric"><b class="dn">-9</b><span>Δ Clicks</span></div></div>
+      <div class="signal"><b>GSC / Semrush signal:</b> Declining. Declining: clicks -9 (pos 6). Top ranking term: "push hair back" (SV 110).</div>
+      <div class="col-body">
+        <div class="kwstrip">
+          <div class="kwstrip-label">Target ranking keywords infused <span>(Semrush · US)</span></div>
+          <div class="chips"><span class="chip"><b>push hair</b><i>SV 50 · p1</i></span><span class="chip"><b>push hair wigs</b><i>SV 50 · p1</i></span><span class="chip"><b>push wigs</b><i>SV 50 · p1</i></span></div>
+        </div>
+        <div class="block"><div class="blabel">Above the Grid</div><div class="copy prose"><p>PUSH is the bold, modern, fashion-forward brand in our lineup, made for wearers who treat their hair as an accessory to play with. PUSH wigs lean into current cuts, dimensional colors, and effortless texture, giving you a look that feels fresh and expressive rather than safe.</p><p>Discover the full PUSH hair collection at Wig Studio 1, with many styles in heat-friendly synthetic so you can curl, straighten, and reshape to your mood. Whether you're after an everyday go-to or a statement change, our team can help you match color and cap, with 45-day returns on every order.</p></div></div>
+        <div class="block"><div class="blabel">Below the Grid, Buyer's Guide</div><div class="copy prose"><p><strong>Who PUSH is for.</strong> Anyone who loves trend-driven style and versatility. The cuts are contemporary, the colors are playful and dimensional, and the fit is designed to be easy and comfortable to wear straight away.</p><p><strong>Heat-friendly freedom.</strong> Many PUSH wigs use heat-friendly synthetic, so you can adjust the wave or smooth the ends on low heat (around 250 to 280°F) with a synthetic-safe heat protectant, then wash back to the set style.</p><p><strong>Finding your look.</strong> New to the brand or unsure which shade suits you? Send our team a natural-light photo for a color match, and explore the PUSH heat-friendly wigs and toppers collection for more styling options.</p></div></div>
+        
+        <div class="block"><div class="blabel">Internal Links</div><div class="links"><div class="linkrow"><span class="anchor">PUSH heat-friendly wigs & toppers</span><span class="arrow">→</span><span class="target">/collections/push-wigs-and-toppers-heat-friendly-synthetic-collection</span><span class="node">Brand · HF</span></div><div class="linkrow"><span class="anchor">heat defiant wigs</span><span class="arrow">→</span><span class="target">/collections/heat-defiant-wigs</span><span class="node">Fiber (HF)</span></div><div class="linkrow"><span class="anchor">pixie & short styles</span><span class="arrow">→</span><span class="target">/collections/pixie-cut-wigs</span><span class="node">Style</span></div><div class="linkrow"><span class="anchor">PUSH open box & sale</span><span class="arrow">→</span><span class="target">/collections/push-open-box</span><span class="node">Cross-cut · Outlet</span></div></div></div>
+        <div class="block"><div class="blabel">FAQ, 5 Q&amp;As · add FAQPage schema</div><div class="faq"><div class="faq-q">What is PUSH known for?</div><div class="faq-a">PUSH is known for bold, modern, fashion-forward styles, current cuts, dimensional colors, and easy texture, aimed at wearers who like to treat their hair as an accessory.</div><div class="faq-q">Are PUSH wigs heat-friendly?</div><div class="faq-a">Many PUSH styles use heat-friendly synthetic fiber that can be curled or straightened on low heat. Check each product page to confirm the fiber before styling.</div><div class="faq-q">Does PUSH make toppers?</div><div class="faq-a">Yes, PUSH offers toppers alongside wigs, gathered in the PUSH heat-friendly wigs and toppers collection, which add volume to thinning at the part or crown.</div><div class="faq-q">Is PUSH good for a first wig?</div><div class="faq-a">Yes, PUSH styles are designed to be comfortable and easy to wear straight from the box, and our team can help first-time wearers choose and fit on a free consultation.</div><div class="faq-q">How do I match a PUSH color?</div><div class="faq-a">Send our team a photo of your hair in natural light and we'll recommend the closest PUSH shade before you buy, free of charge.</div></div></div>
+      </div>
+    </div>
+    <div class="col" id="c27">
+      <div class="col-head">
+        <div class="col-head-l">
+          <div class="col-num">27</div>
+          <div class="col-name">Human Hair Blend Wigs</div>
+          <div class="col-url">/collections/wigs-human-hair-heat-friendly-synthetic-blend</div>
+        </div>
+        <span class="tag blend">Blended, inclusive</span>
+      </div>
+      <div class="col-metrics">
+      <div class="metric"><b>944</b><span>Impr 28d</span></div>
+      <div class="metric"><b>11.2</b><span>Position</span></div>
+      <div class="metric"><b>0.74%</b><span>CTR</span></div>
+      <div class="metric"><b class="">0</b><span>Δ Clicks</span></div></div>
+      <div class="signal"><b>GSC / Semrush signal:</b> Declining. Declining: impressions -366 (pos 11). Top ranking term: "human hair blend wigs" (SV 260).</div>
+      <div class="col-body">
+        <div class="kwstrip">
+          <div class="kwstrip-label">Target ranking keywords infused <span>(Semrush · US)</span></div>
+          <div class="chips"><span class="chip"><b>human hair blend wigs</b><i>SV 260 · p16</i></span><span class="chip"><b>human hair blend</b><i>SV 210 · p1</i></span><span class="chip"><b>synthetic and human hair blend</b><i>SV 140 · p21</i></span><span class="chip"><b>synthetic fiber wigs</b><i>SV 140 · p10</i></span><span class="chip"><b>synthetic hair blend</b><i>SV 110 · p25</i></span><span class="chip"><b>human blended hair</b><i>SV 140 · p1</i></span></div>
+        </div>
+        <div class="block"><div class="blabel">Above the Grid</div><div class="copy prose"><p>Human hair blend wigs give you a genuine middle ground: real human hair blended with heat-friendly synthetic fiber, so you get much of the natural movement and realism of human hair with the easier care and lower cost of synthetic. It's a smart choice if human hair feels like too much upkeep but pure synthetic doesn't feel quite natural enough.</p><p>Our human hair blend collection spans a range of cuts and colors, all combining the best of both fibers. The human hair adds lifelike shine and movement, while the synthetic blend helps the style hold its shape with less effort. Our team can help you decide whether a blend, human hair, or synthetic suits you best, with 45-day returns on every order.</p></div></div>
+        <div class="block"><div class="blabel">Below the Grid, Buyer's Guide</div><div class="copy prose"><p><strong>What a blend is.</strong> A human hair blend mixes real hair with heat-friendly synthetic fiber. The human hair brings natural texture and shine; the synthetic and human hair blend holds its pre-set style better and costs less than an all-human-hair wig.</p><p><strong>Why choose one.</strong> Blends look and move more naturally than standard synthetic, hold their style more easily than pure human hair, and land between the two on price and upkeep, an appealing balance for everyday wear.</p><p><strong>Care.</strong> Treat a blend gently: wash with wig-safe, sulfate-free products, use low heat with a protectant if styling, and air-dry on a stand. Unsure if a blend is right for your routine? Book a free consultation and we'll compare your options.</p></div></div>
+        
+        <div class="block"><div class="blabel">Internal Links</div><div class="links"><div class="linkrow"><span class="anchor">all human hair wigs</span><span class="arrow">→</span><span class="target">/collections/human-hair-wigs</span><span class="node">Fiber</span></div><div class="linkrow"><span class="anchor">synthetic wigs</span><span class="arrow">→</span><span class="target">/collections/synthetic-wigs</span><span class="node">Fiber</span></div><div class="linkrow"><span class="anchor">heat defiant wigs</span><span class="arrow">→</span><span class="target">/collections/heat-defiant-wigs</span><span class="node">Fiber (HF)</span></div><div class="linkrow"><span class="anchor">synthetic vs. human hair fibers</span><span class="arrow">→</span><span class="target">/blogs/faqs-wigs-and-hair-toppers/the-best-wig-fibers-for-a-natural-look-synthetic-vs-human-hair</span><span class="node">Blog · FAQ</span></div></div></div>
+        <div class="block"><div class="blabel">FAQ, 5 Q&amp;As · add FAQPage schema</div><div class="faq"><div class="faq-q">What is a human hair blend wig?</div><div class="faq-a">It's a wig made from real human hair blended with heat-friendly synthetic fiber, combining the natural look and movement of human hair with the easier care and lower cost of synthetic.</div><div class="faq-q">Is a human hair blend better than synthetic?</div><div class="faq-a">A blend looks and moves more naturally than standard synthetic and holds its style more easily than pure human hair, sitting between the two on price and upkeep. The best choice depends on your budget and routine.</div><div class="faq-q">Can I heat-style a human hair blend wig?</div><div class="faq-a">Usually yes, on low heat with a protectant, since the synthetic portion is heat-friendly. Confirm on the product page and test a small section first.</div><div class="faq-q">How do I care for a human hair blend wig?</div><div class="faq-a">Wash gently with wig-safe, sulfate-free products, use low heat if styling, and air-dry on a stand. Treat it more like delicate hair than tough synthetic.</div><div class="faq-q">Who should choose a human hair blend?</div><div class="faq-a">Anyone who finds pure human hair too high-maintenance but wants a more natural look and movement than standard synthetic offers. It's a popular everyday middle ground.</div></div></div>
+      </div>
+    </div>
+  </div>
+  <footer class="report-footer">
+    <div class="footer-row">
+      <div class="footer-brand">Wig Studio 1 · Collection Content Refresh</div>
+      <div>27 URLs · Low / Declining · Semrush-mapped keywords · 5 FAQs each · Confidential, internal working copy</div>
+    </div>
+  </footer>
+</div></body></html>
